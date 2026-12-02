@@ -416,7 +416,7 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
     <p class="foot" id="dataMsg">Use antes de apagar o ícone do app ou para passar sua lista para outro celular. A cópia inclui fotos e preços.</p>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </section>
-  <p class="foot center"><span class="ver">Versão 23</span></p>
+  <p class="foot center"><span class="ver">Versão 24</span></p>
 </main>
 <!-- aba Lugares desativada: os lugares agora ficam no app Lugares para Visitar -->
 <main class="app" id="tabLugares" hidden>
@@ -519,6 +519,7 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
     <button class="row act red" type="button" id="shDel">Remover foto</button>
   </div>
   <p class="foot" id="shMsg" role="status"></p>
+  <div class="card sh-acts" style="margin-top:16px"><button class="row act red" type="button" id="shDelItem">Apagar este item</button></div>
   <input type="file" id="shFile" accept="image/*" hidden>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="undo">Desfazer</button></div>
@@ -739,7 +740,7 @@ $("undo").addEventListener("click",()=>{
 function removeItem(id){
   const idx=items.findIndex(i=>i.id===id); if(idx<0)return;
   const it=items[idx]; items.splice(idx,1); save(); render();
-  showUndo("Item apagado",()=>{items.splice(Math.min(idx,items.length),0,it); save(); render()},()=>dropPhoto(it.id));
+  showUndo(`\u201C${it.n.length>28?it.n.slice(0,27)+"\u2026":it.n}\u201D apagado`,()=>{items.splice(Math.min(idx,items.length),0,it); save(); render()},()=>dropPhoto(it.id));
 }
 
 /* deslizar para a esquerda (vale para as duas listas) */
@@ -954,6 +955,8 @@ $("shPrice").addEventListener("blur",()=>{ const it=items.find(i=>i.id===cur); i
 $("shFetch").addEventListener("click",()=>{if(cur)photoFromLink(cur)});
 $("shFile").addEventListener("change",e=>{const f=e.target.files[0]; e.target.value=""; if(f&&cur)setPhoto(cur,f)});
 $("shDel").addEventListener("click",()=>{if(cur){dropPhoto(cur);render();fillSheet()}});
+/* apagar só o item aberto (os outros itens da loja ficam) */
+$("shDelItem").addEventListener("click",()=>{ const id=cur; sheet.close(); if(id)removeItem(id) });
 $("shPaste").addEventListener("click",async()=>{
   const id=cur;
   try{

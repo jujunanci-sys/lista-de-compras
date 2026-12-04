@@ -527,11 +527,11 @@ details.data-sec > .card{margin-top:8px;border-left:0}
 .sc-msg.err{color:var(--red)}
 .sc-add{display:flex;gap:8px;padding:10px 14px}.sc-add button{border:1px dashed var(--ink3);background:none;border-radius:999px;padding:7px 14px;font:600 13px var(--text);color:var(--ink2);cursor:pointer}
 /* profundidade: manchas de cor desfocadas no fundo + granulado por cima */
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(60px);opacity:.55;
+body::before{content:none;display:none;position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(60px);opacity:0;
   background:radial-gradient(38% 30% at 12% 18%,#FFD76A,transparent 70%),radial-gradient(34% 28% at 92% 42%,#F6B9CB,transparent 70%),radial-gradient(40% 32% at 30% 92%,#BFD3FF,transparent 70%)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body::before{opacity:.18}}
 :root[data-theme="dark"] body::before{opacity:.18}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;mix-blend-mode:multiply;
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.09;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body::after{mix-blend-mode:screen;opacity:.06}}
 :root[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:.06}
@@ -591,7 +591,7 @@ dialog.sheet::backdrop{background:rgba(21,22,28,.28);-webkit-backdrop-filter:blu
     <p class="foot" id="dataMsg">Use antes de apagar o ícone do app ou para passar sua lista para outro celular. A cópia inclui fotos e preços.</p>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </details>
-  <p class="foot center"><span class="ver">Versão 32</span></p>
+  <p class="foot center"><span class="ver">Versão 33</span></p>
 </main>
 <!-- aba Lugares desativada: os lugares agora ficam no app Lugares para Visitar -->
 <main class="app" id="tabLugares" hidden>

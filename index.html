@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lista de compras</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@700&display=swap">
-<meta name="theme-color" content="#D6E9F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101826" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#F1EEE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Compras">
@@ -380,6 +380,130 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
 .imp p{margin:0 0 4px;font-size:15px;line-height:1.4}
 .w-set .row{min-height:54px}
 
+
+/* ===== visual "Vitrine": fundo off-white quente, cards brancos, prateleiras de acrílico ===== */
+:root{--sky:#F1EEE8;--paper:#FFFFFF;--ink:#15161C;--ink2:#6B6E78;--ink3:rgba(21,22,28,.28);--line:rgba(21,22,28,.12);--sep:rgba(21,22,28,.08);--fill:rgba(21,22,28,.05);
+  --marker:#FFD76A;--hot:#15161C;--done:#15161C;--on-done:#FFD76A;--pill:#15161C;--on-pill:#FFFFFF;--toast:#15161C;--toast-ink:#fff;
+  --shadow:0 12px 26px -18px rgba(40,35,25,.45);--dots:transparent;--bar:rgba(241,238,232,.92);--r:22px;
+  --display:"Inter Tight",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;--text:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sky:#141416;--paper:#1F1F23;--ink:#F1EEE8;--ink2:#A7A9B2;--ink3:rgba(241,238,232,.3);--line:rgba(241,238,232,.12);--sep:rgba(241,238,232,.08);--fill:rgba(241,238,232,.07);
+  --marker:#FFD76A;--done:#F1EEE8;--on-done:#15161C;--pill:#F1EEE8;--on-pill:#15161C;--toast:#F1EEE8;--toast-ink:#15161C;--bar:rgba(20,20,22,.92);--dots:transparent}}
+:root[data-theme="dark"]{--sky:#141416;--paper:#1F1F23;--ink:#F1EEE8;--ink2:#A7A9B2;--ink3:rgba(241,238,232,.3);--line:rgba(241,238,232,.12);--sep:rgba(241,238,232,.08);--fill:rgba(241,238,232,.07);
+  --marker:#FFD76A;--done:#F1EEE8;--on-done:#15161C;--pill:#F1EEE8;--on-pill:#15161C;--toast:#F1EEE8;--toast-ink:#15161C;--bar:rgba(20,20,22,.92);--dots:transparent}
+body{background:var(--sky);background-image:none;font:400 16px/1.4 var(--text);font-variation-settings:normal}
+.nav-title{font:600 15px var(--display)}
+header{padding:6px 2px 6px}
+.eyebrow{letter-spacing:0;text-transform:none;font:500 13px var(--text);color:var(--ink2);margin-bottom:14px}
+h1{font:500 clamp(40px,11.5vw,52px)/1 var(--display);letter-spacing:-.04em;word-spacing:0;font-variation-settings:normal}
+h1 i{display:block;font-style:italic}
+.hand-note,.bar,#sub{display:none}
+.sub{font:500 14px var(--text);margin-top:12px}
+/* formulário de adicionar: card branco */
+form.add{margin-top:18px}
+.note{background:var(--paper);color:var(--ink);transform:none;border-radius:24px;box-shadow:var(--shadow)}
+.note::before{display:none}
+.note .row + .row::before{height:1px;background:var(--sep)}
+.note input{color:var(--ink);font-size:16px}.note input::placeholder{color:var(--ink3)}
+.note .sel,.note .sel select,.note .sel svg{color:var(--ink2)}
+.vsep{background:var(--sep)}
+.bought-note{background:var(--paper)}
+.btn{border:0;font:600 15px var(--text);min-height:52px}
+.btn.primary,.btn.primary:active{box-shadow:none}
+.btn.tinted{background:var(--paper);box-shadow:var(--shadow)}
+.foot{font-size:12.5px}
+/* filtros de loja em pílula */
+.shelf-head{display:none!important}
+.shelf{display:flex;gap:6px;overflow-x:auto;margin:22px -16px 0;padding:2px 16px;min-height:0;border-bottom:0;align-items:center}
+.spine,.spine.lean{flex:0 0 auto;height:auto!important;width:auto!important;padding:9px 15px;border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:none;transform:none!important;margin:0!important;
+  font:500 13px var(--text);display:inline-flex;gap:7px;align-items:center;white-space:nowrap;animation:none!important}
+.spine::after{display:none}
+.spine .lbl{writing-mode:horizontal-tb;transform:none;font:inherit;letter-spacing:0;text-transform:none;max-height:none;overflow:visible}
+.spine .cnt{position:static;font:600 11px var(--text);color:var(--ink2)}
+.spine .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.spine[aria-pressed="true"]{background:var(--ink);color:var(--sky)}
+.spine[aria-pressed="true"] .cnt{color:inherit;opacity:.65}
+.spine.all{--c:var(--ink)}
+.spine.add{background:transparent;border:1px dashed var(--ink3);color:var(--ink2);padding:8px 14px}
+.spine.add .lbl{font-size:16px;line-height:1}
+.tpill{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font:600 13px var(--text);color:var(--ink);white-space:nowrap}
+/* prateleiras da wish list */
+#groups{margin-top:24px;gap:26px}
+.group h2{font:500 12.5px var(--text);color:var(--ink2);margin:0 4px 6px}
+.group h2 span:first-child,.group h2 span.cat-h{font:600 17px var(--display);text-transform:none;letter-spacing:-.01em;font-variation-settings:normal}
+.group > .card{border-left:0;border-radius:22px}
+.rack{position:relative}
+.covers{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;padding:14px 14px 0;margin:0 -2px;scrollbar-width:none;position:relative;z-index:1}
+.covers::-webkit-scrollbar{display:none}
+.cover{flex:0 0 auto;width:96px;height:var(--h);border:0;padding:0;border-radius:8px;overflow:hidden;position:relative;cursor:pointer;text-align:left;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 78%,#fff),var(--cc));color:var(--ct);box-shadow:0 14px 18px -12px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.cover:active{transform:translateY(-4px)}
+@media (hover:hover){.cover:hover{transform:translateY(-6px)}}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.cover .t{position:absolute;left:0;right:0;top:0;padding:8px 8px 18px;font:700 11.5px/1.15 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.cover .t small{display:block;font:600 10.5px var(--text);margin-top:4px;opacity:.9}
+.cover.foto .t{color:#fff;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0))}
+.cover.ld{animation:pulse 1.2s ease-in-out infinite}
+.ledge{position:relative;z-index:2;height:30px;margin-top:-22px;border-radius:9px;background:color-mix(in srgb,var(--sc) 68%,transparent);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 16px -10px rgba(0,0,0,.4);display:flex;justify-content:space-between;align-items:center;padding:0 10px}
+.ledge i{width:8px;height:8px;border-radius:50%;background:radial-gradient(#fff,#b9b9b9);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+/* painel do item */
+dialog.sheet{background:var(--sky)}
+.sh-bar{background:var(--sky)}
+.sh-ok{border:0;font:600 14px var(--text);padding:9px 18px}
+.ph{margin:4px 16px 0;aspect-ratio:4/3;padding:0;border-radius:28px;transform:none;box-shadow:var(--shadow);overflow:hidden;background:var(--paper)}
+.ph img{border-radius:0;object-fit:contain}
+.sh-name input{font:500 30px/1.05 var(--display);letter-spacing:-.03em;font-variation-settings:normal}
+.sh-acts{border-radius:20px}
+.act{color:var(--ink);font:500 16px var(--text)}
+.act.red{color:var(--red)}
+.buybtn{display:flex;justify-content:space-between;align-items:center;width:calc(100% - 32px);margin:0 16px 16px;min-height:58px;border:0;border-radius:999px;background:var(--marker);color:#15161C;font:600 16px var(--text);padding:0 9px 0 22px;cursor:pointer}
+.buybtn b{width:42px;height:42px;border-radius:50%;background:#15161C;color:#fff;display:grid;place-items:center;font-size:16px}
+.buybtn.back{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.buybtn.back b{background:var(--fill);color:var(--ink)}
+/* compras: pilha de cards */
+#bGroups{margin-top:24px;display:flex;flex-direction:column;gap:22px}
+#bGroups .group > .card{background:transparent;box-shadow:none;overflow:visible;border-radius:0}
+#bGroups .swipe{border-radius:18px;background:var(--paper);box-shadow:0 14px 22px -14px rgba(40,35,25,.55);margin-top:-6px}
+#bGroups .swipe:first-child{margin-top:0}
+#bGroups .swipe:nth-child(odd){transform:rotate(-.8deg)}
+#bGroups .swipe:nth-child(even){transform:rotate(.7deg)}
+#bGroups .swipe + .swipe::before{display:none}
+#bGroups .swipe .fg{padding:12px 14px;gap:12px}
+#bGroups .thumb{width:50px;height:50px;margin:0;border-radius:12px;transform:none;border:0;box-shadow:none;object-fit:cover}
+#bGroups .thumb.cor{display:block;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 75%,#fff),var(--cc))}
+#bGroups .nm{font:600 15px var(--display)}
+#bGroups .price{font:600 16px var(--display)}
+.totblk{margin-top:22px;background:#15161C;color:#fff;border-radius:26px;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.totblk[hidden]{display:none}
+.totblk span{display:block;font:500 12px var(--text);opacity:.65}
+.totblk b{display:block;font:600 28px/1.1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.totblk .r{text-align:right}.totblk .r b{font-size:18px}
+/* carteira */
+.receipt{border-radius:22px;transform:none}
+.w-set{border-radius:22px}
+/* barra de abas flutuante */
+.tabbar{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom))}
+.tabbar::after{display:none}
+.tabbar-in{max-width:560px;background:var(--paper);border-radius:999px;padding:6px;gap:4px;align-items:center;pointer-events:auto;box-shadow:0 14px 30px -14px rgba(40,35,25,.5)}
+.tab,.tab[aria-selected="true"]{background:transparent;color:var(--ink2);transform:none;box-shadow:none;border-radius:999px;padding:14px 6px;font:600 14px var(--text);letter-spacing:0;text-transform:none;font-variation-settings:normal}
+.tab[aria-selected="true"]{background:var(--sky);color:var(--ink)}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+.toast button{background:var(--marker)}
+/* profundidade: manchas de cor desfocadas no fundo + granulado por cima */
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(60px);opacity:.55;
+  background:radial-gradient(38% 30% at 12% 18%,#FFD76A,transparent 70%),radial-gradient(34% 28% at 92% 42%,#F6B9CB,transparent 70%),radial-gradient(40% 32% at 30% 92%,#BFD3FF,transparent 70%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body::before{opacity:.18}}
+:root[data-theme="dark"] body::before{opacity:.18}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body::after{mix-blend-mode:screen;opacity:.06}}
+:root[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:.06}
+/* vidro fosco: barra de abas, barra do título e fundo do painel */
+.tabbar-in{background:color-mix(in srgb,var(--paper) 70%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--paper) 60%,transparent)}
+.tab[aria-selected="true"]{background:color-mix(in srgb,var(--sky) 85%,transparent)}
+.nav.solid{background:color-mix(in srgb,var(--sky) 70%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+dialog.sheet::backdrop{background:rgba(21,22,28,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.note,.card,.btn.tinted{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 30px -22px rgba(40,35,25,.55)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -388,7 +512,7 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
 <main class="app" id="tabCompras">
   <header id="hero">
     <p class="eyebrow trip">✈ Viagem</p>
-    <h1>Wish <mark>list</mark></h1>
+    <h1>Minha <i>wish list</i></h1>
     <div class="hand-note" aria-hidden="true"><span class="hand" id="leftNote"></span><svg class="doodle" viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 3C34 9 22 14 9 28"/><path d="M9 28l1-9M9 28l9-2"/></svg></div>
     <p class="sub" id="sub"></p>
     <div class="bar"><i id="bar"></i></div>
@@ -430,7 +554,7 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
     <p class="foot" id="dataMsg">Use antes de apagar o ícone do app ou para passar sua lista para outro celular. A cópia inclui fotos e preços.</p>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </section>
-  <p class="foot center"><span class="ver">Versão 28</span></p>
+  <p class="foot center"><span class="ver">Versão 29</span></p>
 </main>
 <!-- aba Lugares desativada: os lugares agora ficam no app Lugares para Visitar -->
 <main class="app" id="tabLugares" hidden>
@@ -482,7 +606,7 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
 <main class="app" id="tabComprado" hidden>
   <header>
     <p class="eyebrow trip">✈ Viagem</p>
-    <h1><mark>Compras</mark></h1>
+    <h1>Suas <i>compras</i></h1>
     <p class="sub" id="bSub"></p>
   </header>
   <form class="add" id="bAdd" autocomplete="off">
@@ -495,12 +619,13 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
     <p class="foot">Comprou algo que não estava na wish list? Registre aqui. O que você marca como comprado na wish list aparece aqui sozinho.</p>
   </form>
   <div id="bGroups"></div>
+  <div class="totblk" id="bTotal" hidden></div>
   <p class="foot center">Toque no item para ver a foto e anotar quanto pagou. Toque no círculo para devolver à wish list; deslize para a esquerda para apagar.</p>
 </main>
 <main class="app" id="tabCarteira" hidden>
   <header>
     <p class="eyebrow trip">✈ Viagem</p>
-    <h1><mark>Carteira</mark></h1>
+    <h1>Sua <i>carteira</i></h1>
     <p class="sub" id="wSub"></p>
   </header>
   <div class="receipt-wrap"><div class="receipt" id="receipt" aria-live="polite"></div></div>
@@ -541,6 +666,7 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
     <div class="row"><label for="shPaid">Paguei <span style="font-weight:400;color:var(--ink2)">(com imposto)</span></label><span class="w-in">US$ <input id="shPaid" type="text" inputmode="decimal" placeholder="0,00" maxlength="12"></span></div>
     <p class="paid-vd" id="shPaidVd" aria-live="polite"></p>
   </div>
+  <button type="button" class="buybtn" id="shBuy"><span id="shBuyTxt">Marcar como comprado</span><b aria-hidden="true">✓</b></button>
   <div class="card sh-acts">
     <button class="row act" type="button" id="shFetch">Buscar foto e preço pelo link</button>
     <a class="row act" id="shWeb" target="_blank" rel="noopener noreferrer">Procurar foto na web</a>
@@ -638,17 +764,11 @@ function render(){
   const html=stores.filter(s=>!shelfSel||s===shelfSel).map(s=>{
     const list=items.filter(i=>i.s===s&&!i.d); if(!list.length)return"";
     const sum=list.reduce((t,i)=>t+(i.p||0),0);
-    const [c]=storeColor(s);
-    return `<section class="group" style="--sc:${c}"><h2><span>${esc(s)}</span><span class="c">${list.length} ${list.length===1?"item":"itens"}${sum?" \u00B7 "+USD.format(sum):""}</span></h2><div class="card" role="list">${list.map(i=>`
-      <div class="swipe" data-id="${i.id}"><div class="bg" aria-hidden="true">Apagar</div>
-        <div class="fg${i.d?" done":""}" tabindex="0" role="listitem" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto e o preço. Deslize para a esquerda ou aperte Delete para apagar.">
-          <button class="chk" type="button" aria-pressed="${i.d}" aria-label="Marcar ${esc(i.n)} como comprado">${CHECK}</button>
-          <span class="nm">${esc(i.n)}${i.d&&verdict(i,true)?`<span class="addr vd ${verdict(i,true).k}">${verdict(i,true).t}</span>`:""}</span>
-          ${i.d&&i.pa>0?`<span class="price">${USD.format(i.pa)}</span>`:i.p?`<span class="price">${USD.format(i.p)}</span>`:""}
-          ${photos[i.id]?`<img class="thumb" src="${photos[i.id]}" alt="">`:loading.has(i.id)?`<span class="thumb ld" aria-label="Buscando foto"></span>`:""}
-          ${i.u&&isUrl(i.u)?`<a class="lnk" href="${esc(i.u)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir link de ${esc(i.n)}">${LINK}</a>`:""}
-          ${CHEV}
-        </div></div>`).join("")}</div></section>`;
+    const [c,t]=storeColor(s);
+    return `<section class="group rack" style="--sc:${c}"><h2><span>${esc(s)}</span><span class="c">${list.length} ${list.length===1?"item":"itens"}${sum?" \u00B7 "+USD.format(sum):""}</span></h2>
+      <div class="covers" role="list">${list.map(i=>{const h=104+hashStr(i.id)%26, foto=photos[i.id];
+        return `<button type="button" class="cover${foto?" foto":""}${loading.has(i.id)?" ld":""}" role="listitem" data-id="${i.id}" style="--h:${h}px;--cc:${c};--ct:${t}" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto, o preço e marcar como comprado.">${foto?`<img src="${foto}" alt="">`:""}<span class="t">${esc(i.n)}${i.p?`<small>${USD.format(i.p)}</small>`:""}</span></button>`}).join("")}</div>
+      <div class="ledge" aria-hidden="true"><i></i><i></i></div></section>`;
   }).join("");
   fillStores();
   $("groups").innerHTML=html||(total&&!left?'<p class="empty"><b>Tudo comprado!</b>Os itens estão na aba Compras.</p>':shelfSel&&total?'<p class="empty"><b>Nada pendente nesta loja</b>Toque em \u201CTodas\u201D na estante para ver as outras.</p>':'<p class="empty"><b>Lista vazia</b>Escreva o primeiro item no post-it, escolha ou crie a loja e toque em Adicionar.</p>');
@@ -665,10 +785,11 @@ function renderShelf(stores){
   const books=stores.map((s,k)=>{
     const all=items.filter(i=>i.s===s), list=all.filter(i=>!i.d), d=all.length-list.length, [c,t]=storeColor(s), hs=hashStr(s);
     const h=Math.min(196,128+list.length*8+(hs%4)*7), w=Math.max(42,Math.min(62,34+s.length*2));
-    return `<button type="button" class="spine${k%4===2?" lean":""}" style="--c:${c};--t:${t};--h:${h}px;--w:${w}px;--i:${k+1}" data-s="${esc(s)}" aria-pressed="${shelfSel===s}" aria-label="${esc(s)}: ${list.length} na lista, ${d} comprados"><span class="lbl">${esc(s)}</span><span class="cnt">${list.length}</span></button>`;
+    return `<button type="button" class="spine" style="--c:${c}" data-s="${esc(s)}" aria-pressed="${shelfSel===s}" aria-label="${esc(s)}: ${list.length} na lista, ${d} comprados"><span class="dot"></span><span class="lbl">${esc(s)}</span><span class="cnt">${list.length}</span></button>`;
   }).join("");
-  $("shelf").innerHTML=`<button type="button" class="spine all" style="--h:150px;--w:44px;--i:0" data-s="" aria-pressed="${!shelfSel}" aria-label="Mostrar todas as lojas"><span class="lbl">Todas</span><span class="cnt">${items.filter(i=>!i.d).length}</span></button>`
-    +books+`<button type="button" class="spine add" style="--h:132px;--i:${stores.length+1}" data-add="1" aria-label="Criar uma loja nova"><span class="lbl" aria-hidden="true">+</span></button>`;
+  $("shelf").innerHTML=`<button type="button" class="spine all" data-s="" aria-pressed="${!shelfSel}" aria-label="Mostrar todas as lojas"><span class="lbl">Todas</span><span class="cnt">${items.filter(i=>!i.d).length}</span></button>`
+    +books+`<button type="button" class="spine add" data-add="1" aria-label="Criar uma loja nova"><span class="lbl" aria-hidden="true">+ loja</span></button>`
+    +(()=>{const tot=items.filter(i=>!i.d).reduce((t,i)=>t+(i.p||0),0); return tot?`<span class="tpill">${USD.format(tot)}</span>`:""})();
 }
 $("shelf").addEventListener("click",e=>{
   const b=e.target.closest(".spine"); if(!b)return;
@@ -783,12 +904,15 @@ function renderBought(){
       <div class="swipe" data-id="${i.id}"><div class="bg" aria-hidden="true">Apagar</div>
         <div class="fg" tabindex="0" role="listitem" aria-label="${esc(i.n)}${i.pa>0?", pagou "+USD.format(i.pa):""}. Toque para ver a foto e o valor pago.">
           <button class="chk on" type="button" aria-pressed="true" aria-label="Devolver ${esc(i.n)} para a wish list">${CHECK}</button>
+          ${photos[i.id]?`<img class="thumb" src="${photos[i.id]}" alt="">`:`<span class="thumb cor" style="--cc:${c}" aria-hidden="true"></span>`}
           <span class="nm">${esc(i.n)}${i.pa>0?(v?`<span class="addr vd ${v.k}">${v.t}</span>`:""):`<span class="addr vd na">anote quanto pagou</span>`}</span>
           ${i.pa>0?`<span class="price">${USD.format(i.pa)}</span>`:i.p?`<span class="price est">${USD.format(i.p)}</span>`:""}
-          ${photos[i.id]?`<img class="thumb" src="${photos[i.id]}" alt="">`:""}
           ${CHEV}
         </div></div>`}).join("")}</div></section>`;
   }).join("");
+  const fx=typeof wallet!=="undefined"&&wallet.fx;
+  $("bTotal").hidden=!bought.length;
+  $("bTotal").innerHTML=`<div><span>Total gasto</span><b>${USD.format(total)}</b></div>${fx?`<div class="r"><span>em reais</span><b>\u2248 ${BRL.format(total*fx)}</b></div>`:""}`;
   $("bGroups").innerHTML=html||'<p class="empty"><b>Nenhuma compra ainda</b>Marque um item como comprado na wish list ou registre uma compra acima.</p>';
 }
 $("bAdd").addEventListener("submit",e=>{
@@ -1029,6 +1153,8 @@ function fillSheet(){
   paidVerdict(it);
   if(document.activeElement!==$("shPrice"))$("shPrice").value=it.p?numBR(it.p):"";
   $("shStore").textContent=it.s+(it.d?" \u00B7 Comprado":"");
+  $("shBuyTxt").textContent=it.d?"Devolver para a wish list":"Marcar como comprado"; $("shBuy").classList.toggle("back",!!it.d);
+  $("shBuy").querySelector("b").textContent=it.d?"\u21A9":"\u2713";
   $("shFetch").hidden=!hasLink; $("shFetch").disabled=busy;
   $("shFetch").textContent=busy?"Buscando foto e preço…":url?"Buscar de novo pelo link":"Buscar foto e preço pelo link";
   $("shWeb").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent((it.s===NO_STORE||it.s==="Outra loja"?"":it.s+" ")+it.n);
@@ -1072,6 +1198,12 @@ $("shPaid").addEventListener("keydown",e=>{ if(e.key==="Enter"){e.preventDefault
 $("shPaid").addEventListener("blur",()=>{ const it=items.find(i=>i.id===cur); if(it)$("shPaid").value=it.pa>0?numBR(it.pa):"" });
 $("shPrice").addEventListener("blur",()=>{ const it=items.find(i=>i.id===cur); if(it)$("shPrice").value=it.p?numBR(it.p):"" });
 $("shFetch").addEventListener("click",()=>{if(cur)photoFromLink(cur)});
+$("shBuy").addEventListener("click",()=>{
+  const it=items.find(i=>i.id===cur); if(!it)return;
+  it.d=!it.d; save(); render(); fillSheet();
+  if(it.d){ showUndo("Foi para a aba Compras",()=>{it.d=false;save();render();if(cur===it.id)fillSheet()}); if(!(it.pa>0))setTimeout(()=>$("shPaid").focus(),200) }
+  else showUndo("Voltou para a wish list",()=>{it.d=true;save();render();if(cur===it.id)fillSheet()});
+});
 $("shFile").addEventListener("change",e=>{const f=e.target.files[0]; e.target.value=""; if(f&&cur)setPhoto(cur,f)});
 $("shDel").addEventListener("click",()=>{if(cur){dropPhoto(cur);render();fillSheet()}});
 /* apagar só o item aberto (os outros itens da loja ficam) */
@@ -1094,6 +1226,7 @@ document.addEventListener("paste",e=>{
   if(f){e.preventDefault();setPhoto(cur,f)}
 });
 $("groups").addEventListener("click",e=>{
+  const cv=e.target.closest(".cover"); if(cv){openSheet(cv.dataset.id);return}
   if(e.target.closest(".chk,.lnk"))return;
   const fg=e.target.closest(".fg"); if(!fg)return;
   if(suppressClick){suppressClick=false;return}

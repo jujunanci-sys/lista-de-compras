@@ -189,6 +189,10 @@ form.add{position:relative;margin-top:6px}
 .paid-vd:empty{display:none}
 .paid-vd b{font-weight:800}
 .rc-line .vd{font-weight:800}
+.price.est{color:var(--ink2);font-weight:600}
+.bought-note{background:#CFEBD9}
+.chk.on{background:var(--done);border-color:var(--done);color:var(--on-done)}
+.chk.on svg{transform:scale(1)}
 .price{flex:0 0 auto;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
 .done .price{color:var(--ink2)}
 .lnk{flex:0 0 auto;color:var(--ink);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink)}
@@ -376,7 +380,7 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
 <main class="app" id="tabCompras">
   <header id="hero">
     <p class="eyebrow trip">✈ Viagem</p>
-    <h1>Lista de <mark>compras</mark></h1>
+    <h1>Wish <mark>list</mark></h1>
     <div class="hand-note" aria-hidden="true"><span class="hand" id="leftNote"></span><svg class="doodle" viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 3C34 9 22 14 9 28"/><path d="M9 28l1-9M9 28l9-2"/></svg></div>
     <p class="sub" id="sub"></p>
     <div class="bar"><i id="bar"></i></div>
@@ -384,7 +388,7 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
 
   <form class="add" id="add" autocomplete="off">
     <div class="card note">
-      <div class="row"><input id="newName" type="text" placeholder="O que comprar? (ou cole o link)" aria-label="Novo item ou link do produto" maxlength="200" enterkeyhint="done"></div>
+      <div class="row"><input id="newName" type="text" placeholder="O que você quer? (ou cole o link)" aria-label="Novo item ou link do produto" maxlength="200" enterkeyhint="done"></div>
       <div class="row"><label for="newStore">Loja</label>
         <span class="sel"><select id="newStore"></select>
           <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5"/></svg></span></div>
@@ -402,7 +406,7 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
   <div class="shelf-head" id="shelfHead"><span class="hand">sua estante de lojas</span><span class="shelf-hint">toque num livro</span></div>
   <div class="shelf intro" id="shelf" role="toolbar" aria-label="Filtrar por loja"></div>
   <div id="groups"></div>
-  <p class="foot center">Deslize um item para a esquerda para apagar. Toque no círculo para marcar como comprado e no item para ver a foto e o preço.</p>
+  <p class="foot center">Toque no círculo quando comprar: o item vai para a aba Compras. Toque no item para ver a foto e o preço; deslize para a esquerda para apagar.</p>
   <section class="group data-sec" aria-labelledby="dataTitle">
     <h2><span class="cat-h" id="dataTitle">💾 Seus dados</span></h2>
     <div class="card">
@@ -416,7 +420,7 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
     <p class="foot" id="dataMsg">Use antes de apagar o ícone do app ou para passar sua lista para outro celular. A cópia inclui fotos e preços.</p>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </section>
-  <p class="foot center"><span class="ver">Versão 23</span></p>
+  <p class="foot center"><span class="ver">Versão 24</span></p>
 </main>
 <!-- aba Lugares desativada: os lugares agora ficam no app Lugares para Visitar -->
 <main class="app" id="tabLugares" hidden>
@@ -465,6 +469,24 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
   <div id="plList"></div>
   <p class="foot center">Toque no círculo quando já tiver ido. Deslize um lugar para a esquerda para apagar.</p>
 </main>
+<main class="app" id="tabComprado" hidden>
+  <header>
+    <p class="eyebrow trip">✈ Viagem</p>
+    <h1><mark>Compras</mark></h1>
+    <p class="sub" id="bSub"></p>
+  </header>
+  <form class="add" id="bAdd" autocomplete="off">
+    <div class="card note bought-note">
+      <div class="row"><input id="bName" type="text" placeholder="O que você comprou?" aria-label="Item comprado" maxlength="200" enterkeyhint="next"></div>
+      <div class="row"><label for="bStore">Loja</label><input id="bStore" list="bStores" placeholder="Nome da loja" aria-label="Loja" maxlength="40" enterkeyhint="next"><datalist id="bStores"></datalist></div>
+      <div class="row"><label for="bPaid">Paguei US$</label><input id="bPaid" type="text" inputmode="decimal" placeholder="0,00 (com imposto)" aria-label="Valor pago em dólares, com imposto" maxlength="12" enterkeyhint="done"></div>
+    </div>
+    <div class="actions"><button type="submit" class="btn primary">Registrar compra</button></div>
+    <p class="foot">Comprou algo que não estava na wish list? Registre aqui. O que você marca como comprado na wish list aparece aqui sozinho.</p>
+  </form>
+  <div id="bGroups"></div>
+  <p class="foot center">Toque no item para ver a foto e anotar quanto pagou. Toque no círculo para devolver à wish list; deslize para a esquerda para apagar.</p>
+</main>
 <main class="app" id="tabCarteira" hidden>
   <header>
     <p class="eyebrow trip">✈ Viagem</p>
@@ -479,7 +501,8 @@ dialog.sheet::backdrop{background:rgba(22,22,26,.42)}
   <p class="foot">Nas lojas dos EUA o preço da etiqueta não inclui o imposto, que é somado no caixa. Orlando: 6,5% · Kissimmee: 7,5%.</p>
 </main>
 <nav class="tabbar" id="tabbar" aria-label="Abas"><div class="tabbar-in" role="tablist">
-  <button type="button" class="tab" role="tab" id="tabBtnCompras" aria-controls="tabCompras" aria-selected="true" style="--c:#FF4F8B;--t:#16161A">Compras</button>
+  <button type="button" class="tab" role="tab" id="tabBtnCompras" aria-controls="tabCompras" aria-selected="true" style="--c:#FF4F8B;--t:#16161A">Wish list</button>
+  <button type="button" class="tab" role="tab" id="tabBtnComprado" aria-controls="tabComprado" aria-selected="false" style="--c:#1F7A4D;--t:#FFFDF8">Compras</button>
   <button type="button" class="tab" role="tab" id="tabBtnCarteira" aria-controls="tabCarteira" aria-selected="false" style="--c:#2D5BD8;--t:#FFFDF8">Carteira</button>
 </div></nav>
 <dialog class="sheet" id="plSheet" aria-label="Lugar">
@@ -528,8 +551,8 @@ const NO_STORE="Sem loja", NEW_STORE="__nova__";
 const STORE_KEY="lista-compras-loja";
 const KEY="lista-compras-v1";
 let items=[];
-const navTitles={compras:"Lista de compras",lugares:"Lugares",carteira:"Carteira"};
-const TABS=["compras","carteira"], TAB_ID={compras:"Compras",lugares:"Lugares",carteira:"Carteira"};
+const navTitles={compras:"Wish list",comprado:"Compras",lugares:"Lugares",carteira:"Carteira"};
+const TABS=["compras","comprado","carteira"], TAB_ID={compras:"Compras",comprado:"Comprado",lugares:"Lugares",carteira:"Carteira"};
 let tab="compras";
 function setNavTitle(){const t=document.getElementById("navTitle"); if(t)t.textContent=navTitles[tab]}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -586,19 +609,19 @@ function nameFromUrl(u){
 let shelfSel="";
 function render(){
   const total=items.length, done=items.filter(i=>i.d).length, left=total-done;
-  $("sub").textContent=total?`${done} de ${total} ${total===1?"item comprado":"itens comprados"}`:"Nenhum item ainda";
+  $("sub").textContent=total?`${left} ${left===1?"item":"itens"} na lista \u00B7 ${done} ${done===1?"comprado":"comprados"}`:"Nenhum item ainda";
   $("leftNote").textContent=!total?"comece aqui!":left?`faltam ${left}!`:"tudo comprado!";
-  navTitles.compras=total?`${done} de ${total}`:"Lista de compras"; setNavTitle();
+  navTitles.compras=total?`Wish list \u00B7 ${left}`:"Wish list"; setNavTitle();
   $("bar").style.width=total?(done/total*100)+"%":"0%";
   document.querySelectorAll(".trip").forEach(e=>{const t=tripPlace(); e.textContent="\u2708 Viagem"+(t?" \u00B7 "+t:"")});
   const stores=storeList();
   if(shelfSel&&!stores.includes(shelfSel))shelfSel="";
   renderShelf(stores);
   const html=stores.filter(s=>!shelfSel||s===shelfSel).map(s=>{
-    const list=items.filter(i=>i.s===s); if(!list.length)return"";
-    const d=list.filter(i=>i.d).length, sum=list.reduce((t,i)=>t+(i.p||0),0);
+    const list=items.filter(i=>i.s===s&&!i.d); if(!list.length)return"";
+    const sum=list.reduce((t,i)=>t+(i.p||0),0);
     const [c]=storeColor(s);
-    return `<section class="group${d===list.length?" all-done":""}" style="--sc:${c}"><h2><span>${esc(s)}</span><span class="c">${d} de ${list.length}${sum?" \u00B7 "+USD.format(sum):""}</span></h2><div class="card" role="list">${list.map(i=>`
+    return `<section class="group" style="--sc:${c}"><h2><span>${esc(s)}</span><span class="c">${list.length} ${list.length===1?"item":"itens"}${sum?" \u00B7 "+USD.format(sum):""}</span></h2><div class="card" role="list">${list.map(i=>`
       <div class="swipe" data-id="${i.id}"><div class="bg" aria-hidden="true">Apagar</div>
         <div class="fg${i.d?" done":""}" tabindex="0" role="listitem" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto e o preço. Deslize para a esquerda ou aperte Delete para apagar.">
           <button class="chk" type="button" aria-pressed="${i.d}" aria-label="Marcar ${esc(i.n)} como comprado">${CHECK}</button>
@@ -610,8 +633,9 @@ function render(){
         </div></div>`).join("")}</div></section>`;
   }).join("");
   fillStores();
-  $("groups").innerHTML=html||'<p class="empty"><b>Lista vazia</b>Escreva o primeiro item no post-it, escolha ou crie a loja e toque em Adicionar.</p>';
+  $("groups").innerHTML=html||(total&&!left?'<p class="empty"><b>Tudo comprado!</b>Os itens estão na aba Compras.</p>':shelfSel&&total?'<p class="empty"><b>Nada pendente nesta loja</b>Toque em \u201CTodas\u201D na estante para ver as outras.</p>':'<p class="empty"><b>Lista vazia</b>Escreva o primeiro item no post-it, escolha ou crie a loja e toque em Adicionar.</p>');
   if(tab==="carteira")renderWallet();
+  renderBought();
 }
 
 /* estante: cada loja é um livro; tocar filtra a lista */
@@ -621,11 +645,11 @@ function renderShelf(stores){
   $("shelf").hidden=!has; $("shelfHead").hidden=!has;
   if(!has){$("shelf").innerHTML="";return}
   const books=stores.map((s,k)=>{
-    const list=items.filter(i=>i.s===s), d=list.filter(i=>i.d).length, [c,t]=storeColor(s), hs=hashStr(s);
+    const all=items.filter(i=>i.s===s), list=all.filter(i=>!i.d), d=all.length-list.length, [c,t]=storeColor(s), hs=hashStr(s);
     const h=Math.min(196,128+list.length*8+(hs%4)*7), w=Math.max(42,Math.min(62,34+s.length*2));
-    return `<button type="button" class="spine${k%4===2?" lean":""}" style="--c:${c};--t:${t};--h:${h}px;--w:${w}px;--i:${k+1}" data-s="${esc(s)}" aria-pressed="${shelfSel===s}" aria-label="${esc(s)}: ${d} de ${list.length} comprados"><span class="lbl">${esc(s)}</span><span class="cnt">${d}/${list.length}</span></button>`;
+    return `<button type="button" class="spine${k%4===2?" lean":""}" style="--c:${c};--t:${t};--h:${h}px;--w:${w}px;--i:${k+1}" data-s="${esc(s)}" aria-pressed="${shelfSel===s}" aria-label="${esc(s)}: ${list.length} na lista, ${d} comprados"><span class="lbl">${esc(s)}</span><span class="cnt">${list.length}</span></button>`;
   }).join("");
-  $("shelf").innerHTML=`<button type="button" class="spine all" style="--h:150px;--w:44px;--i:0" data-s="" aria-pressed="${!shelfSel}" aria-label="Mostrar todas as lojas"><span class="lbl">Todas</span><span class="cnt">${items.length}</span></button>`
+  $("shelf").innerHTML=`<button type="button" class="spine all" style="--h:150px;--w:44px;--i:0" data-s="" aria-pressed="${!shelfSel}" aria-label="Mostrar todas as lojas"><span class="lbl">Todas</span><span class="cnt">${items.filter(i=>!i.d).length}</span></button>`
     +books+`<button type="button" class="spine add" style="--h:132px;--i:${stores.length+1}" data-add="1" aria-label="Criar uma loja nova"><span class="lbl" aria-hidden="true">+</span></button>`;
 }
 $("shelf").addEventListener("click",e=>{
@@ -718,10 +742,58 @@ $("groups").addEventListener("click",e=>{
   it.d=!it.d; save();
   b.closest(".fg").classList.toggle("done",it.d); b.setAttribute("aria-pressed",it.d);
   if(it.d&&items.filter(i=>i.s===it.s).every(i=>i.d))confetti(b);
-  if(it.d&&!(it.pa>0))showUndo("Comprado! Quanto você pagou?",()=>{ openSheet(it.id); setTimeout(()=>$("shPaid").focus(),380) },null,"Anotar");
+  if(it.d&&!(it.pa>0))showUndo("Foi para Compras. Quanto pagou?",()=>{ openSheet(it.id); setTimeout(()=>$("shPaid").focus(),380) },null,"Anotar");
+  else if(it.d)showUndo("Foi para a aba Compras",()=>{it.d=false;save();render()});
   clearTimeout(b._t); b._t=setTimeout(render,450);
   const total=items.length, done=items.filter(i=>i.d).length;
   $("bar").style.width=(done/total*100)+"%";
+});
+
+/* aba Compras: o que foi comprado de verdade */
+const gasto=i=>i.pa>0?i.pa:(i.p||0);
+function renderBought(){
+  if(!$("bGroups"))return;
+  const bought=items.filter(i=>i.d), total=bought.reduce((t,i)=>t+gasto(i),0), semValor=bought.filter(i=>!(i.pa>0)).length;
+  $("bSub").textContent=bought.length?`${bought.length} ${bought.length===1?"item comprado":"itens comprados"} \u00B7 ${USD.format(total)} gastos`+(semValor?` (${semValor} sem valor pago anotado)`:""):"Nenhuma compra ainda";
+  navTitles.comprado=bought.length?`Compras \u00B7 ${USD.format(total)}`:"Compras"; if(tab==="comprado")setNavTitle();
+  $("bStores").innerHTML=storeList().filter(x=>x!==NO_STORE).map(x=>`<option value="${esc(x)}"></option>`).join("");
+  const html=storeList().map(s=>{
+    const list=bought.filter(i=>(i.s||NO_STORE)===s); if(!list.length)return"";
+    const sum=list.reduce((t,i)=>t+gasto(i),0), [c]=storeColor(s);
+    return `<section class="group" style="--sc:${c}"><h2><span>${esc(s)}</span><span class="c">${list.length} ${list.length===1?"item":"itens"} \u00B7 ${USD.format(sum)}</span></h2><div class="card" role="list">${list.map(i=>{const v=verdict(i,true);return `
+      <div class="swipe" data-id="${i.id}"><div class="bg" aria-hidden="true">Apagar</div>
+        <div class="fg" tabindex="0" role="listitem" aria-label="${esc(i.n)}${i.pa>0?", pagou "+USD.format(i.pa):""}. Toque para ver a foto e o valor pago.">
+          <button class="chk on" type="button" aria-pressed="true" aria-label="Devolver ${esc(i.n)} para a wish list">${CHECK}</button>
+          <span class="nm">${esc(i.n)}${i.pa>0?(v?`<span class="addr vd ${v.k}">${v.t}</span>`:""):`<span class="addr vd na">anote quanto pagou</span>`}</span>
+          ${i.pa>0?`<span class="price">${USD.format(i.pa)}</span>`:i.p?`<span class="price est">${USD.format(i.p)}</span>`:""}
+          ${photos[i.id]?`<img class="thumb" src="${photos[i.id]}" alt="">`:""}
+          ${CHEV}
+        </div></div>`}).join("")}</div></section>`;
+  }).join("");
+  $("bGroups").innerHTML=html||'<p class="empty"><b>Nenhuma compra ainda</b>Marque um item como comprado na wish list ou registre uma compra acima.</p>';
+}
+$("bAdd").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("bName").value.trim(); if(!n){$("bName").focus();return}
+  const typed=$("bStore").value.trim().replace(/\s+/g," ");
+  const st=typed?(storeList().find(x=>x.toLowerCase()===typed.toLowerCase())||typed):NO_STORE;
+  const it={id:uid(),s:st,n,d:true}; const v=parseMoney($("bPaid").value); if(v)it.pa=v;
+  items.push(it); save(); render();
+  $("bName").value=""; $("bPaid").value=""; $("bName").focus();
+  showUndo("Compra registrada",()=>{items=items.filter(x=>x!==it); save(); render()});
+});
+$("bGroups").addEventListener("click",e=>{
+  if(suppressClick)return;
+  const sw=e.target.closest(".swipe"); if(!sw)return;
+  const it=items.find(i=>i.id===sw.dataset.id); if(!it)return;
+  if(e.target.closest(".chk")){ it.d=false; save(); render(); showUndo("Voltou para a wish list",()=>{it.d=true;save();render()}); return }
+  openSheet(it.id);
+});
+$("bGroups").addEventListener("keydown",e=>{
+  if(!e.target.classList.contains("fg"))return;
+  const id=e.target.closest(".swipe").dataset.id;
+  if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();removeItem(id)}
+  else if(e.key==="Enter"||e.key===" "){e.preventDefault();openSheet(id)}
 });
 
 /* apagar com desfazer */
@@ -779,6 +851,7 @@ function endDrag(e){
   }else{ d.fg.style.transform=""; setTimeout(()=>d.fg.parentNode.classList.remove("on"),260); }
 }
 attachSwipe($("groups"),removeItem);
+attachSwipe($("bGroups"),removeItem);
 $("groups").addEventListener("keydown",e=>{
   if((e.key==="Delete"||e.key==="Backspace")&&e.target.classList.contains("fg")){
     e.preventDefault(); removeItem(e.target.closest(".swipe").dataset.id);
@@ -1086,7 +1159,7 @@ addEventListener("pointerdown",()=>document.documentElement.classList.remove("kb
 const h1Hidden={};
 function navSolid(){ $("nav").classList.toggle("solid",!!h1Hidden[tab]) }
 if("IntersectionObserver" in window){
-  const io=new IntersectionObserver(es=>{for(const en of es)h1Hidden[{tabLugares:"lugares",tabCarteira:"carteira"}[en.target.closest("main").id]||"compras"]=!en.isIntersecting&&en.boundingClientRect.top<60; navSolid()},{rootMargin:"-44px 0px 0px 0px"});
+  const io=new IntersectionObserver(es=>{for(const en of es)h1Hidden[{tabLugares:"lugares",tabCarteira:"carteira",tabComprado:"comprado"}[en.target.closest("main").id]||"compras"]=!en.isIntersecting&&en.boundingClientRect.top<60; navSolid()},{rootMargin:"-44px 0px 0px 0px"});
   document.querySelectorAll("main h1").forEach(h=>io.observe(h));
 }
 
@@ -1097,11 +1170,12 @@ function showTab(t){
   tab=t;
   for(const k of TABS){ $("tab"+TAB_ID[k]).hidden=k!==t; $("tabBtn"+TAB_ID[k]).setAttribute("aria-selected",k===t) }
   $("tabbar").style.setProperty("--fc",getComputedStyle($("tabBtn"+TAB_ID[t])).getPropertyValue("--c"));
-  document.title={compras:"Lista de compras",lugares:"Lugares",carteira:"Carteira"}[t];
+  document.title={compras:"Wish list",comprado:"Compras",lugares:"Lugares",carteira:"Carteira"}[t];
   try{localStorage.setItem(TAB_KEY,t)}catch(e){}
   try{history.replaceState(null,"",t==="compras"?location.pathname+location.search:"#"+t)}catch(e){}
   window.scrollTo(0,0); h1Hidden[t]=false; navSolid(); setNavTitle();
   if(t==="carteira")renderWallet();
+  if(t==="comprado")renderBought();
 }
 for(const k of TABS)$("tabBtn"+TAB_ID[k]).addEventListener("click",()=>showTab(k));
 

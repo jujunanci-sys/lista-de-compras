@@ -490,8 +490,8 @@ dialog.sheet{background:var(--sky)}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 .toast button{background:var(--marker)}
 details.data-sec{margin-top:36px}
-.cover.recorte{width:auto;min-width:64px;max-width:150px;background:none;box-shadow:none;overflow:visible;border-radius:0;color:var(--ink)}
-.cover.recorte img{position:static;display:block;height:calc(var(--h) - 6px);width:auto;max-width:150px;object-fit:contain;background:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.28)) drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.cover.recorte{width:96px;min-width:96px;max-width:96px;background:none;box-shadow:none;overflow:visible;border-radius:0;color:var(--ink)}
+.cover.recorte img{position:static;display:block;height:calc(var(--h) - 6px);width:96px;max-width:96px;object-fit:contain;background:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.28)) drop-shadow(0 2px 2px rgba(0,0,0,.18))}
 .cover.recorte .tag{position:absolute;right:-4px;top:2px;background:var(--paper);color:var(--ink);font:700 10.5px var(--text);padding:3px 7px;border-radius:999px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35);white-space:nowrap}
 
 details.data-sec > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;font:600 13px var(--text);color:var(--ink2);padding:10px;border-radius:999px}
@@ -591,7 +591,7 @@ dialog.sheet::backdrop{background:rgba(21,22,28,.28);-webkit-backdrop-filter:blu
     <p class="foot" id="dataMsg">Use antes de apagar o ícone do app ou para passar sua lista para outro celular. A cópia inclui fotos e preços.</p>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </details>
-  <p class="foot center"><span class="ver">Versão 36</span></p>
+  <p class="foot center"><span class="ver">Versão 37</span></p>
 </main>
 <!-- aba Lugares desativada: os lugares agora ficam no app Lugares para Visitar -->
 <main class="app" id="tabLugares" hidden>
@@ -808,8 +808,8 @@ function render(){
     const sum=list.reduce((t,i)=>t+(i.p||0),0);
     const [c,t]=storeColor(s);
     return `<section class="group rack" style="--sc:${c}"><h2><span>${esc(s)}</span><span class="c">${list.length} ${list.length===1?"item":"itens"}${sum?" \u00B7 "+USD.format(sum):""}</span></h2>
-      <div class="covers" role="list">${list.map(i=>{const h=104+hashStr(i.id)%26, foto=photos[i.id], corte=cuts[i.id];
-        if(corte)return `<button type="button" class="cover recorte" role="listitem" data-id="${i.id}" style="--h:${h+14}px" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto, o preço e marcar como comprado."><img src="${corte}" alt=""><span class="tag">${i.p?USD.format(i.p):esc(i.n.slice(0,14))}</span></button>`;
+      <div class="covers" role="list">${list.map(i=>{const h=116, foto=photos[i.id], corte=cuts[i.id];
+        if(corte)return `<button type="button" class="cover recorte" role="listitem" data-id="${i.id}" style="--h:${h}px" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto, o preço e marcar como comprado."><img src="${corte}" alt=""><span class="tag">${i.p?USD.format(i.p):esc(i.n.slice(0,14))}</span></button>`;
         return `<button type="button" class="cover${foto?" foto":""}${loading.has(i.id)?" ld":""}" role="listitem" data-id="${i.id}" style="--h:${h}px;--cc:${c};--ct:${t}" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto, o preço e marcar como comprado.">${foto?`<img src="${foto}" alt="">`:""}<span class="t">${esc(i.n)}${i.p?`<small>${USD.format(i.p)}</small>`:""}</span></button>`}).join("")}</div>
       <div class="ledge" aria-hidden="true"><i></i><i></i></div></section>`;
   }).join("");

@@ -489,6 +489,43 @@ dialog.sheet{background:var(--sky)}
 .tab[aria-selected="true"]{background:var(--sky);color:var(--ink)}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 .toast button{background:var(--marker)}
+details.data-sec{margin-top:36px}
+.cover.recorte{width:auto;min-width:64px;max-width:150px;background:none;box-shadow:none;overflow:visible;border-radius:0;color:var(--ink)}
+.cover.recorte img{position:static;display:block;height:calc(var(--h) - 6px);width:auto;max-width:150px;object-fit:contain;background:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.28)) drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.cover.recorte .tag{position:absolute;right:-4px;top:2px;background:var(--paper);color:var(--ink);font:700 10.5px var(--text);padding:3px 7px;border-radius:999px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35);white-space:nowrap}
+
+details.data-sec > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;font:600 13px var(--text);color:var(--ink2);padding:10px;border-radius:999px}
+details.data-sec > summary::-webkit-details-marker{display:none}
+details.data-sec > summary span{font-weight:500;color:var(--ink3)}
+details.data-sec > summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 4px;transition:transform .2s}
+details.data-sec[open] > summary::after{transform:rotate(-135deg);margin-top:3px}
+details.data-sec > .card{margin-top:8px;border-left:0}
+/* escanear nota fiscal */
+.sh-x{position:absolute;left:12px;border:0;background:none;color:var(--ink2);font:600 15px var(--text);padding:8px 6px;cursor:pointer}
+.sh-ok[hidden]{display:none}
+.sc-wrap{padding:0 16px 8px}
+.sc-h{font:500 28px/1.05 var(--display);letter-spacing:-.03em;margin:4px 4px 12px}.sc-h i{font-style:italic}
+.sc-photo{display:block;width:100%;max-height:220px;object-fit:cover;object-position:top;border-radius:22px;box-shadow:var(--shadow);background:var(--paper)}
+.sc-prog{margin:18px 4px 0;font:500 15px var(--text);color:var(--ink2)}
+.sc-bar{height:8px;border-radius:999px;background:var(--fill);overflow:hidden;margin-top:10px}.sc-bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:999px;transition:width .3s}
+.sc-card{background:var(--paper);border-radius:22px;box-shadow:var(--shadow);margin-top:14px;overflow:hidden}
+.sc-row{display:flex;align-items:center;gap:10px;padding:10px 14px;position:relative}
+.sc-row + .sc-row::before{content:"";position:absolute;top:0;left:14px;right:0;height:1px;background:var(--sep)}
+.sc-row input[type=text],.sc-row input:not([type]){border:0;outline:0;background:none;font:500 15px var(--text);color:var(--ink);min-width:0}
+.sc-row .n{flex:1}
+.sc-row .p{width:78px;text-align:right;font-weight:700;background:var(--fill)!important;border-radius:10px;padding:7px 9px}
+.sc-row.off .n,.sc-row.off .p{opacity:.4;text-decoration:line-through}
+.sc-row .lk{display:block;font:600 12px var(--text);color:var(--ok);margin-top:2px}
+.sc-row .lk button{border:0;background:none;color:var(--ink2);font:inherit;padding:0 0 0 6px;cursor:pointer;text-decoration:underline}
+.sc-row .chk{width:26px;height:26px}
+.sc-row .chk[aria-pressed=true]{background:var(--done);border-color:var(--done);color:var(--on-done)}
+.sc-row .chk[aria-pressed=true] svg{transform:scale(1)}
+.sc-lbl{font:600 13px var(--text);color:var(--ink2);margin:16px 6px 0}
+.sc-sum{display:flex;justify-content:space-between;padding:12px 16px;font:500 14px var(--text);color:var(--ink2)}
+.sc-sum b{color:var(--ink);font-weight:700}
+.sc-msg{margin:14px 6px 0;font:500 14px/1.4 var(--text);color:var(--ink2)}
+.sc-msg.err{color:var(--red)}
+.sc-add{display:flex;gap:8px;padding:10px 14px}.sc-add button{border:1px dashed var(--ink3);background:none;border-radius:999px;padding:7px 14px;font:600 13px var(--text);color:var(--ink2);cursor:pointer}
 /* profundidade: manchas de cor desfocadas no fundo + granulado por cima */
 body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(60px);opacity:.55;
   background:radial-gradient(38% 30% at 12% 18%,#FFD76A,transparent 70%),radial-gradient(34% 28% at 92% 42%,#F6B9CB,transparent 70%),radial-gradient(40% 32% at 30% 92%,#BFD3FF,transparent 70%)}
@@ -538,9 +575,9 @@ dialog.sheet::backdrop{background:rgba(21,22,28,.28);-webkit-backdrop-filter:blu
   <div class="shelf-head" id="shelfHead"><span class="hand">sua estante de lojas</span><span class="shelf-hint">toque num livro</span></div>
   <div class="shelf intro" id="shelf" role="toolbar" aria-label="Filtrar por loja"></div>
   <div id="groups"></div>
-  <p class="foot center">Toque no círculo quando comprar: o item vai para a aba Compras. Toque no item para ver a foto e o preço; deslize para a esquerda para apagar.</p>
-  <section class="group data-sec" aria-labelledby="dataTitle">
-    <h2><span class="cat-h" id="dataTitle">💾 Seus dados</span></h2>
+  <p class="foot center">Toque num produto para ver a foto e o preço e marcar como comprado. Fotos com fundo liso viram recorte, com o produto em pé na prateleira.</p>
+  <details class="data-sec" id="dataSec">
+    <summary>Seus dados <span>· cópia de segurança e itens apagados</span></summary>
     <div class="card">
       <button class="row act" type="button" id="exportBtn">Salvar uma cópia dos dados</button>
       <button class="row act" type="button" id="importBtn">Restaurar de uma cópia</button>
@@ -553,8 +590,8 @@ dialog.sheet::backdrop{background:rgba(21,22,28,.28);-webkit-backdrop-filter:blu
     </div>
     <p class="foot" id="dataMsg">Use antes de apagar o ícone do app ou para passar sua lista para outro celular. A cópia inclui fotos e preços.</p>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
-  </section>
-  <p class="foot center"><span class="ver">Versão 29</span></p>
+  </details>
+  <p class="foot center"><span class="ver">Versão 32</span></p>
 </main>
 <!-- aba Lugares desativada: os lugares agora ficam no app Lugares para Visitar -->
 <main class="app" id="tabLugares" hidden>
@@ -615,8 +652,9 @@ dialog.sheet::backdrop{background:rgba(21,22,28,.28);-webkit-backdrop-filter:blu
       <div class="row"><label for="bStore">Loja</label><input id="bStore" list="bStores" placeholder="Nome da loja" aria-label="Loja" maxlength="40" enterkeyhint="next"><datalist id="bStores"></datalist></div>
       <div class="row"><label for="bPaid">Paguei US$</label><input id="bPaid" type="text" inputmode="decimal" placeholder="0,00 (com imposto)" aria-label="Valor pago em dólares, com imposto" maxlength="12" enterkeyhint="done"></div>
     </div>
-    <div class="actions"><button type="submit" class="btn primary">Registrar compra</button></div>
-    <p class="foot">Comprou algo que não estava na wish list? Registre aqui. O que você marca como comprado na wish list aparece aqui sozinho.</p>
+    <div class="actions"><button type="button" class="btn tinted" id="scanBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 014.5 6h2l1.2-2h4.6l1.2 2h2A1.5 1.5 0 0117 7.5v7a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 14.5z"/><circle cx="10" cy="11" r="3"/></svg>Escanear nota</button><button type="submit" class="btn primary">Registrar</button></div>
+    <input type="file" id="scanFile" accept="image/*" capture="environment" hidden>
+    <p class="foot">Tire uma foto da nota fiscal em \u201CEscanear nota\u201D: o app lê os produtos e os preços e marca o que estava na wish list. Ou registre uma compra à mão.</p>
   </form>
   <div id="bGroups"></div>
   <div class="totblk" id="bTotal" hidden></div>
@@ -630,7 +668,7 @@ dialog.sheet::backdrop{background:rgba(21,22,28,.28);-webkit-backdrop-filter:blu
   </header>
   <div class="receipt-wrap"><div class="receipt" id="receipt" aria-live="polite"></div></div>
   <div class="card w-set">
-    <div class="row"><label for="fx">Cotação do dólar</label><span class="w-in">R$ <input id="fx" type="text" inputmode="decimal" placeholder="ex.: 5,40" maxlength="8"></span></div>
+    <div class="row" hidden><label for="fx">Cotação do dólar</label><span class="w-in">R$ <input id="fx" type="text" inputmode="decimal" placeholder="ex.: 5,40" maxlength="8"></span></div>
     <div class="row"><label for="tax">Imposto de venda</label><span class="w-in"><input id="tax" type="text" inputmode="decimal" maxlength="5"> %</span></div>
   </div>
   <p class="foot">Nas lojas dos EUA o preço da etiqueta não inclui o imposto, que é somado no caixa. Orlando: 6,5% · Kissimmee: 7,5%.</p>
@@ -680,6 +718,10 @@ dialog.sheet::backdrop{background:rgba(21,22,28,.28);-webkit-backdrop-filter:blu
   <p class="foot" id="shMsg" role="status"></p>
   <div class="card sh-acts" style="margin-top:16px"><button class="row act red" type="button" id="shDelItem">Apagar este item</button></div>
   <input type="file" id="shFile" accept="image/*" hidden>
+</dialog>
+<dialog class="sheet" id="scanSheet" aria-label="Nota fiscal">
+  <div class="sh-bar"><span class="grab" aria-hidden="true"></span><button type="button" class="sh-x" id="scanCancel">Cancelar</button><button type="button" class="sh-ok" id="scanOk" hidden>Salvar</button></div>
+  <div id="scanBody"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="undo">Desfazer</button></div>
 
@@ -766,7 +808,8 @@ function render(){
     const sum=list.reduce((t,i)=>t+(i.p||0),0);
     const [c,t]=storeColor(s);
     return `<section class="group rack" style="--sc:${c}"><h2><span>${esc(s)}</span><span class="c">${list.length} ${list.length===1?"item":"itens"}${sum?" \u00B7 "+USD.format(sum):""}</span></h2>
-      <div class="covers" role="list">${list.map(i=>{const h=104+hashStr(i.id)%26, foto=photos[i.id];
+      <div class="covers" role="list">${list.map(i=>{const h=104+hashStr(i.id)%26, foto=photos[i.id], corte=cuts[i.id];
+        if(corte)return `<button type="button" class="cover recorte" role="listitem" data-id="${i.id}" style="--h:${h+14}px" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto, o preço e marcar como comprado."><img src="${corte}" alt=""><span class="tag">${i.p?USD.format(i.p):esc(i.n.slice(0,14))}</span></button>`;
         return `<button type="button" class="cover${foto?" foto":""}${loading.has(i.id)?" ld":""}" role="listitem" data-id="${i.id}" style="--h:${h}px;--cc:${c};--ct:${t}" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto, o preço e marcar como comprado.">${foto?`<img src="${foto}" alt="">`:""}<span class="t">${esc(i.n)}${i.p?`<small>${USD.format(i.p)}</small>`:""}</span></button>`}).join("")}</div>
       <div class="ledge" aria-hidden="true"><i></i><i></i></div></section>`;
   }).join("");
@@ -910,7 +953,7 @@ function renderBought(){
           ${CHEV}
         </div></div>`}).join("")}</div></section>`;
   }).join("");
-  const fx=typeof wallet!=="undefined"&&wallet.fx;
+  const fx=0;
   $("bTotal").hidden=!bought.length;
   $("bTotal").innerHTML=`<div><span>Total gasto</span><b>${USD.format(total)}</b></div>${fx?`<div class="r"><span>em reais</span><b>\u2248 ${BRL.format(total*fx)}</b></div>`:""}`;
   $("bGroups").innerHTML=html||'<p class="empty"><b>Nenhuma compra ainda</b>Marque um item como comprado na wish list ou registre uma compra acima.</p>';
@@ -938,6 +981,177 @@ $("bGroups").addEventListener("keydown",e=>{
   if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();removeItem(id)}
   else if(e.key==="Enter"||e.key===" "){e.preventDefault();openSheet(id)}
 });
+
+/* ---------- escanear nota fiscal: foto da câmera -> texto -> lista de compras ---------- */
+const TESS_URL="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+let tessP=null, scan=null;
+function loadTess(){
+  if(window.Tesseract)return Promise.resolve();
+  if(!tessP)tessP=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=TESS_URL;sc.onload=ok;sc.onerror=()=>{tessP=null;no(new Error("tess"))};document.head.append(sc)});
+  return tessP;
+}
+/* deixa a foto em tons de cinza e com mais contraste: a leitura erra menos */
+async function prepReceipt(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const sc=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement("canvas"); c.width=Math.round(img.naturalWidth*sc); c.height=Math.round(img.naturalHeight*sc);
+    const x=c.getContext("2d"); x.drawImage(img,0,0,c.width,c.height);
+    const d=x.getImageData(0,0,c.width,c.height), p=d.data;
+    for(let k=0;k<p.length;k+=4){let g=.299*p[k]+.587*p[k+1]+.114*p[k+2]; g=Math.max(0,Math.min(255,(g-128)*1.5+140)); p[k]=p[k+1]=p[k+2]=g}
+    x.putImageData(d,0,0);
+    return await new Promise(r=>c.toBlob(r,"image/jpeg",.92));
+  }finally{URL.revokeObjectURL(url)}
+}
+async function ocrTesseract(blob,onP){
+  await loadTess();
+  const w=await Tesseract.createWorker("eng",1,{logger:m=>{if(m.status==="recognizing text")onP(m.progress)}});
+  try{const r=await w.recognize(blob); return r.data.text||""}finally{w.terminate()}
+}
+/* dentro do Claude: quem lê a nota é o próprio Claude (mais preciso) */
+async function ocrClaude(blob){
+  if(!window.claude?.use)return null;
+  const sm=await window.claude.use("sample").catch(()=>null); if(!sm)return null;
+  const lim=await sm.limits().catch(()=>null); if(!lim?.images)return null;
+  const r=await sm.json(`A imagem é a foto de uma nota fiscal (recibo) de uma loja nos Estados Unidos. Leia e responda só com JSON neste formato:
+{"loja":"nome da loja","itens":[{"nome":"produto como está na nota, em letras normais","preco":12.99}],"subtotal":0,"imposto":0,"total":0}
+Regras: "preco" é o valor da linha em dólar (número). Não inclua em "itens" linhas de subtotal, imposto (tax), total, pagamento, troco, cartão nem cupons. Descontos de um produto: subtraia do preço desse produto. Use null quando não souber.`,{images:[blob],modelTier:"default"});
+  if(!r||!Array.isArray(r.itens))return null;
+  return {loja:String(r.loja||"").trim(),itens:r.itens.filter(i=>i&&i.nome&&+i.preco>0).map(i=>({n:String(i.nome).trim().slice(0,120),p:Math.round(+i.preco*100)/100})),
+    subtotal:+r.subtotal||null,tax:+r.imposto||null,total:+r.total||null};
+}
+const SKIP=/\b(sub\s*-?\s*total|total|tax|change|cash|visa|master|amex|discover|debit|credit|balance|tend|tender|payment|card|auth|approv|account|acct|ref\b|tip|saving|you saved|points|reward|rounding|due|paid|items? sold|qty)\b/i;
+function cleanName(t){
+  return t.replace(/^\s*\d{5,}\s*/,"").replace(/\s+\d{6,}\b/g,"").replace(/[@#*]+/g," ").replace(/\s{2,}/g," ").replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9)%]+$/g,"").trim();
+}
+const titleCase=t=>t.toLowerCase().replace(/(^|[\s\-\/])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase());
+function parseReceipt(text){
+  const lines=text.split(/\r?\n/).map(l=>l.replace(/\s+/g," ").trim()).filter(Boolean);
+  const out={loja:"",itens:[],subtotal:null,tax:null,total:null};
+  const money=/(-?\$?\s?\d{1,5}[.,]\s?\d{2})\s*-?\s*[A-Z]{0,2}\s*$/;
+  for(const l of lines.slice(0,6)){ const t=l.replace(/[^A-Za-z&' ]/g,"").trim(); if(t.length>=3&&/[A-Za-z]{3}/.test(t)&&!SKIP.test(t)){out.loja=titleCase(t).slice(0,40);break} }
+  for(const l of lines){
+    const m=l.match(money); if(!m)continue;
+    const v=parseMoney(m[1].replace(/\s/g,"").replace("$","")); const name=l.slice(0,m.index);
+    if(v==null)continue;
+    if(/sub\s*-?\s*total/i.test(name)){out.subtotal=v;continue}
+    if(/\btax\b/i.test(name)){out.tax=(out.tax||0)+v;continue}
+    if(/\btotal\b|balance due|amount due/i.test(name)){if(out.total==null||v>out.total)out.total=v;continue}
+    if(SKIP.test(name)||m[1].trim().startsWith("-")||v<=0||v>5000)continue;
+    const n=cleanName(name); if(n.replace(/[^A-Za-z]/g,"").length<2)continue;
+    out.itens.push({n:titleCase(n).slice(0,120),p:v});
+  }
+  return out;
+}
+/* liga um produto da nota a um item da wish list parecido (ex.: "NIKE AIR MAX 90" e "Tênis Air Max") */
+const toks=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w.length>=3);
+function wishMatch(name,used){
+  const a=new Set(toks(name)); let best=null,bs=0;
+  for(const it of items){ if(it.d||used.has(it.id))continue;
+    const b=toks(it.n); const sh=b.filter(w=>a.has(w)); if(!sh.length)continue;
+    const sc=sh.length/Math.min(a.size||1,b.length||1);
+    if((sh.length>=2||sh[0].length>=5)&&sc>=.5&&sc>bs){bs=sc;best=it} }
+  return best;
+}
+function scanUI(){
+  const b=$("scanBody"); if(!scan){b.innerHTML="";return}
+  const photo=scan.url?`<img class="sc-photo" src="${scan.url}" alt="Foto da nota fiscal">`:"";
+  $("scanOk").hidden=scan.state!=="ok";
+  if(scan.state==="read"){ b.innerHTML=`<div class="sc-wrap"><p class="sc-h">Lendo a <i>nota</i>…</p>${photo}<p class="sc-prog" id="scProg">${esc(scan.msg||"Preparando a foto…")}</p><div class="sc-bar"><i id="scBar" style="width:${Math.round((scan.pr||0)*100)}%"></i></div></div>`; return }
+  if(scan.state==="err"){ b.innerHTML=`<div class="sc-wrap"><p class="sc-h">Não deu para <i>ler</i></p>${photo}<p class="sc-msg err">${esc(scan.msg)}</p><div class="actions"><button type="button" class="btn primary" id="scRetry">Tirar outra foto</button></div></div>`; return }
+  const on=scan.itens.filter(i=>i.on), sum=on.reduce((t,i)=>t+(i.p||0),0);
+  const rate=scanRate();
+  b.innerHTML=`<div class="sc-wrap"><p class="sc-h">Confira a <i>nota</i></p>${photo}
+    <p class="sc-lbl">Loja</p>
+    <div class="sc-card"><div class="sc-row"><input id="scStore" list="bStores" maxlength="40" value="${esc(scan.loja||"")}" placeholder="Nome da loja" aria-label="Loja"></div></div>
+    <p class="sc-lbl">Produtos (${on.length} de ${scan.itens.length})</p>
+    <div class="sc-card">${scan.itens.map((i,k)=>{const w=i.link&&items.find(x=>x.id===i.link);return `<div class="sc-row${i.on?"":" off"}" data-k="${k}">
+      <button type="button" class="chk" data-act="on" aria-pressed="${i.on}" aria-label="Incluir ${esc(i.n)}">${CHECK}</button>
+      <span class="n" style="flex:1;min-width:0"><input class="n" data-f="n" value="${esc(i.n)}" aria-label="Nome do produto" style="width:100%">${w?`<span class="lk">\u2713 é \u201C${esc(w.n)}\u201D da wish list<button type="button" data-act="unlink">não é</button></span>`:""}</span>
+      <input class="p" data-f="p" inputmode="decimal" value="${i.p!=null?numBR(i.p):""}" aria-label="Preço em dólar"></div>`}).join("")||'<p class="sc-msg" style="padding:0 14px 12px">Nenhum produto encontrado na foto.</p>'}
+      <div class="sc-add"><button type="button" data-act="add">+ produto</button></div></div>
+    <div class="sc-card"><div class="sc-sum"><span>Produtos</span><b>${USD.format(sum)}</b></div>
+      <div class="sc-sum"><span>Imposto ${scan.tax?"da nota":"estimado"} (${numBR(rate*100,1)}%)</span><b>${USD.format(sum*rate)}</b></div>
+      <div class="sc-sum"><span>Total pago</span><b>${USD.format(sum*(1+rate))}</b></div>
+      ${scan.total?`<div class="sc-sum"><span>Total na nota</span><b>${USD.format(scan.total)}</b></div>`:""}</div>
+    <p class="sc-msg">${scan.total&&Math.abs(sum*(1+rate)-scan.total)>0.05?"\u26A0\uFE0F A soma não bate com o total da nota. Confira os preços ou acrescente o que faltou.":"Corrija o que a leitura errou e toque em Salvar. O imposto é dividido entre os produtos."}</p>
+    <div class="actions" style="margin-bottom:8px"><button type="button" class="btn primary" id="scSave">Salvar ${on.length} ${on.length===1?"compra":"compras"}</button></div></div>`;
+}
+function scanRate(){
+  const sum=scan.itens.filter(i=>i.on).reduce((t,i)=>t+(i.p||0),0);
+  const base=scan.subtotal||sum;
+  if(scan.tax&&base>0)return Math.min(.25,scan.tax/base);
+  return taxRate();
+}
+function scanSet(st,extra){scan={...scan,state:st,...extra};scanUI()}
+async function startScan(file){
+  if(!file)return;
+  if(scan?.url)URL.revokeObjectURL(scan.url);
+  scan={state:"read",url:URL.createObjectURL(file),itens:[]};
+  const sh=$("scanSheet"); scanUI(); if(sh.showModal){if(!sh.open)sh.showModal()}else sh.setAttribute("open","");
+  try{
+    const blob=await prepReceipt(file);
+    let r=null;
+    try{ scanSet("read",{msg:"Lendo a nota…"}); r=await ocrClaude(blob) }catch(e){ r=null }
+    if(!r){
+      if(!navigator.onLine&&!window.Tesseract)throw new Error("offline");
+      scanSet("read",{msg:"Baixando o leitor de notas (só na primeira vez)…"});
+      const text=await ocrTesseract(blob,pr=>{scan.pr=pr; const pb=document.getElementById("scBar"); if(pb)pb.style.width=Math.round(pr*100)+"%"; const pg=document.getElementById("scProg"); if(pg)pg.textContent=`Lendo a nota… ${Math.round(pr*100)}%`});
+      r=parseReceipt(text);
+    }
+    const used=new Set();
+    const lojas=storeList(); const loja=lojas.find(x=>r.loja&&(x.toLowerCase().includes(r.loja.toLowerCase().split(" ")[0])||r.loja.toLowerCase().includes(x.toLowerCase())))||r.loja;
+    const itens=r.itens.map(i=>{const w=wishMatch(i.n,used); if(w)used.add(w.id); return {...i,on:true,link:w?w.id:null}});
+    if(!itens.length&&!r.total)throw new Error("vazio");
+    scanSet("ok",{loja,itens,subtotal:r.subtotal,tax:r.tax,total:r.total});
+  }catch(e){
+    scanSet("err",{msg:e.message==="offline"?"Sem internet. Na primeira vez o leitor de notas precisa ser baixado; depois funciona sem internet."
+      :e.message==="vazio"?"Não achei produtos nem total nessa foto. Tire a foto de perto, com a nota reta, bem iluminada e inteira no quadro."
+      :e.message==="tess"?"Não deu para baixar o leitor de notas. Verifique a internet e tente de novo.":"A leitura falhou. Tente outra foto, mais de perto e com boa luz."});
+  }
+}
+$("scanBtn").addEventListener("click",()=>$("scanFile").click());
+$("scanFile").addEventListener("change",e=>{const f=e.target.files[0]; e.target.value=""; startScan(f)});
+$("scanCancel").addEventListener("click",()=>$("scanSheet").close());
+$("scanSheet").addEventListener("close",()=>{if(scan?.url)URL.revokeObjectURL(scan.url); scan=null; scanUI()});
+$("scanBody").addEventListener("input",e=>{
+  if(!scan)return;
+  if(e.target.id==="scStore"){scan.loja=e.target.value;return}
+  const row=e.target.closest(".sc-row"); if(!row||row.dataset.k==null)return; const i=scan.itens[+row.dataset.k];
+  if(e.target.dataset.f==="n")i.n=e.target.value;
+  if(e.target.dataset.f==="p")i.p=parseMoney(e.target.value);
+});
+$("scanBody").addEventListener("change",e=>{ if(e.target.dataset.f==="p"&&scan){const k=document.activeElement; scanUI()} });
+$("scanBody").addEventListener("click",e=>{
+  if(!scan)return;
+  if(e.target.id==="scRetry"){$("scanFile").click();return}
+  if(e.target.id==="scSave"){saveScan();return}
+  const a=e.target.closest("[data-act]"); if(!a)return;
+  if(a.dataset.act==="add"){scan.itens.push({n:"",p:null,on:true,link:null}); scanUI(); const ins=$("scanBody").querySelectorAll('input[data-f="n"]'); ins[ins.length-1]?.focus(); return}
+  const i=scan.itens[+a.closest(".sc-row").dataset.k]; if(!i)return;
+  if(a.dataset.act==="on")i.on=!i.on;
+  if(a.dataset.act==="unlink")i.link=null;
+  scanUI();
+});
+$("scanOk").addEventListener("click",saveScan);
+function saveScan(){
+  if(!scan||scan.state!=="ok")return;
+  const rate=scanRate(), before=JSON.stringify(items);
+  const loja=(scan.loja||"").trim().replace(/\s+/g," ");
+  const st=loja?(storeList().find(x=>x.toLowerCase()===loja.toLowerCase())||loja):NO_STORE;
+  let n=0,w=0;
+  for(const i of scan.itens){
+    const nome=(i.n||"").trim(); if(!i.on||!nome)continue;
+    const pa=i.p>0?Math.round(i.p*(1+rate)*100)/100:undefined;
+    const it=i.link&&items.find(x=>x.id===i.link&&!x.d);
+    if(it){ it.d=true; if(pa)it.pa=pa; if(!it.p&&i.p)it.p=i.p; w++ }
+    else{ const x={id:uid(),s:st,n:nome,d:true}; if(i.p>0)x.p=i.p; if(pa)x.pa=pa; items.push(x) }
+    n++;
+  }
+  save(); $("scanSheet").close(); render();
+  if(n)showUndo(`${n} ${n===1?"compra registrada":"compras registradas"}${w?` (${w} da wish list)`:""}`,()=>{items=JSON.parse(before); save(); render()});
+}
 
 /* apagar com desfazer */
 let pending=null,toastT=null;
@@ -1049,8 +1263,54 @@ function setPhotoURL(id,blob){
   if(photos[id])URL.revokeObjectURL(photos[id]);
   if(blob)photos[id]=URL.createObjectURL(blob); else delete photos[id];
 }
-function dropPhoto(id){ if(!photos[id])return; setPhotoURL(id,null); fotoDB.del(id).catch(()=>{}); }
-fotoDB.all().then(m=>{for(const k in m)setPhotoURL(k,m[k]); render(); if(cur)fillSheet();}).catch(()=>{});
+function dropPhoto(id){ setCut(id,null); fotoDB.del("cut:"+id).catch(()=>{}); if(!photos[id])return; setPhotoURL(id,null); fotoDB.del(id).catch(()=>{}); }
+/* recorte: quando a foto tem fundo liso, o app tira o fundo e guarda um PNG só com o produto */
+const cuts={}, CUT_FAIL_KEY="lista-recorte-falhou";
+let cutFail={}; try{cutFail=JSON.parse(localStorage.getItem(CUT_FAIL_KEY)||"{}")||{}}catch(e){}
+function setCut(id,blob){ if(cuts[id])URL.revokeObjectURL(cuts[id]); if(blob)cuts[id]=URL.createObjectURL(blob); else delete cuts[id]; }
+async function cutout(blob){
+  const url=URL.createObjectURL(blob);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const sc=Math.min(1,700/Math.max(img.naturalWidth,img.naturalHeight)), W=Math.max(1,Math.round(img.naturalWidth*sc)), H=Math.max(1,Math.round(img.naturalHeight*sc));
+    const c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(img,0,0,W,H);
+    const d=x.getImageData(0,0,W,H), p=d.data, N=W*H;
+    /* cor do fundo = média da borda; se a borda varia muito, o fundo não é liso e não dá para recortar */
+    const border=[]; for(let i=0;i<W;i++){border.push(i,(H-1)*W+i)} for(let j=0;j<H;j++){border.push(j*W,j*W+W-1)}
+    let r=0,g=0,b=0; for(const k of border){r+=p[k*4];g+=p[k*4+1];b+=p[k*4+2]} r/=border.length; g/=border.length; b/=border.length;
+    let v=0; for(const k of border){v+=(p[k*4]-r)**2+(p[k*4+1]-g)**2+(p[k*4+2]-b)**2} v=Math.sqrt(v/border.length);
+    if(v>34)return null;
+    const tol=42*42, dist=k=>(p[k*4]-r)**2+(p[k*4+1]-g)**2+(p[k*4+2]-b)**2;
+    const bg=new Uint8Array(N), st=[]; for(const k of border)if(!bg[k]&&dist(k)<tol){bg[k]=1;st.push(k)}
+    while(st.length){const k=st.pop(),i=k%W,j=(k-i)/W; for(const n of [i>0?k-1:-1,i<W-1?k+1:-1,j>0?k-W:-1,j<H-1?k+W:-1])if(n>=0&&!bg[n]&&dist(n)<tol){bg[n]=1;st.push(n)}}
+    let cnt=0; for(let k=0;k<N;k++)cnt+=bg[k];
+    const frac=cnt/N; if(frac<.05||frac>.93)return null;
+    let x0=W,y0=H,x1=-1,y1=-1;
+    for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i; let m=0,t=0;
+      for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const ii=i+di,jj=j+dj; if(ii>=0&&jj>=0&&ii<W&&jj<H){m+=bg[jj*W+ii];t++}}
+      const a=bg[k]?0:Math.round(255*(1-m/t*.85)); p[k*4+3]=a;
+      if(a>24){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}
+    if(x1<x0)return null;
+    x.putImageData(d,0,0);
+    const pad=2, cw=x1-x0+1+pad*2, ch=y1-y0+1+pad*2, o=document.createElement("canvas"); o.width=cw; o.height=ch;
+    o.getContext("2d").drawImage(c,x0-pad,y0-pad,cw,ch,0,0,cw,ch);
+    return await new Promise(res=>o.toBlob(res,"image/png"));
+  }catch(e){return null}finally{URL.revokeObjectURL(url)}
+}
+async function makeCut(id,blob){
+  const png=await cutout(blob);
+  if(!items.some(i=>i.id===id))return;
+  if(png){ delete cutFail[id]; setCut(id,png); fotoDB.put("cut:"+id,png).catch(()=>{}) }
+  else{ cutFail[id]=1; setCut(id,null); fotoDB.del("cut:"+id).catch(()=>{}) }
+  try{localStorage.setItem(CUT_FAIL_KEY,JSON.stringify(cutFail))}catch(e){}
+  render(); if(cur===id)fillSheet();
+}
+fotoDB.all().then(async m=>{
+  const raw={};
+  for(const k in m){ if(k.startsWith("cut:"))setCut(k.slice(4),m[k]); else {setPhotoURL(k,m[k]); raw[k]=m[k]} }
+  render(); if(cur)fillSheet();
+  for(const k in raw)if(!cuts[k]&&!cutFail[k]&&items.some(i=>i.id===k))await makeCut(k,raw[k]);
+}).catch(()=>{});
 
 async function shrink(file){
   const url=URL.createObjectURL(file);
@@ -1069,6 +1329,7 @@ async function setPhoto(id,file){
   if(!items.some(i=>i.id===id))return false;
   setPhotoURL(id,blob); render(); if(cur===id){fillSheet(); sheetMsg("")}
   try{await fotoDB.put(id,blob)}catch(e){if(cur===id)sheetMsg("A foto aparece agora, mas não ficou salva neste aparelho.")}
+  delete cutFail[id]; makeCut(id,blob);
   return true;
 }
 
@@ -1257,7 +1518,6 @@ function renderWallet(){
   const max=Math.max(...stores.map(x=>x.sum),1);
   $("receipt").innerHTML=`<p class="rc-h">Carteira da viagem</p>
     <p class="rc-total">${USD.format(spent+toBuy)}</p>
-    <p class="rc-brl">${brl}</p>
     <hr class="rc-cut">
     <div class="rc-line"><span class="k">Produtos</span><span>${USD.format(total)}</span></div>
     <div class="rc-line"><span class="k">Imposto (${numBR(wallet.tax||0,(wallet.tax||0)%1?1:0)}%)</span><span>${USD.format(total*rate)}</span></div>

@@ -425,7 +425,6 @@ form.add{margin-top:18px}
 .spine.all{--c:var(--ink)}
 .spine.add{background:transparent;border:1px dashed var(--ink3);color:var(--ink2);padding:8px 14px}
 .spine.add .lbl{font-size:16px;line-height:1}
-.tpill{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font:600 13px var(--text);color:var(--ink);white-space:nowrap}
 /* prateleiras da wish list */
 #groups{margin-top:24px;gap:26px}
 .group h2{font:500 12.5px var(--text);color:var(--ink2);margin:0 4px 6px}
@@ -442,7 +441,6 @@ form.add{margin-top:18px}
 .cover .t{position:absolute;left:0;right:0;top:0;padding:8px 8px 18px;font:700 11.5px/1.15 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
 .cover .t small{display:block;font:600 10.5px var(--text);margin-top:4px;opacity:.9}
 .cover.foto .t{color:#fff;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0))}
-.cover .tag{position:absolute;right:-4px;top:2px;background:var(--paper);color:var(--ink);font:700 10.5px var(--text);padding:3px 7px;border-radius:999px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35);white-space:nowrap}
 .cover.ld{animation:pulse 1.2s ease-in-out infinite}
 .ledge{position:relative;z-index:2;height:30px;margin-top:-22px;border-radius:9px;background:color-mix(in srgb,var(--sc) 68%,transparent);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 16px -10px rgba(0,0,0,.4);display:flex;justify-content:space-between;align-items:center;padding:0 10px}
@@ -495,17 +493,12 @@ dialog.sheet{background:var(--sky)}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 .toast button{background:var(--marker)}
 details.data-sec{margin-top:36px}
-.cover.recorte{background:none;box-shadow:none;overflow:visible;border-radius:0;color:var(--ink)}
-.cover.recorte img{position:absolute;left:0;top:0;bottom:auto;right:auto;display:block;height:calc(var(--h) - 26px);width:96px;max-width:96px;object-fit:contain;object-position:center bottom;background:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.28)) drop-shadow(0 2px 2px rgba(0,0,0,.18))}
 /* no quadro, nome e preço ficam em cima e a foto inteira embaixo, acima da prateleira */
-.cover.foto:not(.recorte){background:#fff}
-.cover.foto:not(.recorte) img{top:52px;bottom:24px;left:4px;right:4px;width:calc(100% - 8px);height:calc(100% - 76px);object-fit:contain}
-.cover.foto:not(.recorte) .t{color:#15161C;background:none;padding-bottom:0}
-.cover.foto:not(.recorte) .t small{color:#5B5B66;opacity:1}
-.cover.foto:not(.recorte) .nmc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.vtog{flex:0 0 auto;display:inline-flex;background:var(--paper);border-radius:999px;padding:3px;gap:2px}
-.vtog button{border:0;background:none;border-radius:999px;padding:6px 12px;font:600 12.5px var(--text);color:var(--ink2);cursor:pointer}
-.vtog button[aria-pressed="true"]{background:var(--ink);color:var(--sky)}
+.cover.foto{background:#fff}
+.cover.foto img{top:52px;bottom:24px;left:4px;right:4px;width:calc(100% - 8px);height:calc(100% - 76px);object-fit:contain}
+.cover.foto .t{color:#15161C;background:none;padding-bottom:0}
+.cover.foto .t small{color:#5B5B66;opacity:1}
+.cover.foto .nmc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 
 details.data-sec > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;font:600 13px var(--text);color:var(--ink2);padding:10px;border-radius:999px}
 details.data-sec > summary::-webkit-details-marker{display:none}
@@ -604,7 +597,7 @@ dialog.sheet::backdrop{background:rgba(21,22,28,.28);-webkit-backdrop-filter:blu
     <p class="foot" id="dataMsg">Use antes de apagar o ícone do app ou para passar sua lista para outro celular. A cópia inclui fotos e preços.</p>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </details>
-  <p class="foot center"><span class="ver">Versão 40</span></p>
+  <p class="foot center"><span class="ver">Versão 41</span></p>
 </main>
 <!-- aba Lugares desativada: os lugares agora ficam no app Lugares para Visitar -->
 <main class="app" id="tabLugares" hidden>
@@ -821,8 +814,8 @@ function render(){
     const sum=list.reduce((t,i)=>t+(i.p||0),0);
     const [c,t]=storeColor(s);
     return `<section class="group rack" style="--sc:${c}"><h2><span>${esc(s)}</span><span class="c">${list.length} ${list.length===1?"item":"itens"}${sum?" \u00B7 "+USD.format(sum):""}</span></h2>
-      <div class="covers" role="list">${list.map(i=>{const png=modoFoto==="png"&&cuts[i.id], h=modoFoto==="png"?116:170, foto=png||photos[i.id];
-        return `<button type="button" class="cover${png?" foto recorte":foto?" foto":""}${loading.has(i.id)?" ld":""}" role="listitem" data-id="${i.id}" style="--h:${h}px;--cc:${c};--ct:${t}" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto, o preço e marcar como comprado.">${png?`<img src="${foto}" alt=""><span class="tag">${i.p?USD.format(i.p):esc(i.n.slice(0,12))}</span>`:`${foto?`<img src="${foto}" alt="">`:""}<span class="t"><span class="nmc">${esc(i.n)}</span>${i.p?`<small>${USD.format(i.p)}</small>`:""}</span>`}</button>`}).join("")}</div>
+      <div class="covers" role="list">${list.map(i=>{const h=170, foto=photos[i.id];
+        return `<button type="button" class="cover${foto?" foto":""}${loading.has(i.id)?" ld":""}" role="listitem" data-id="${i.id}" style="--h:${h}px;--cc:${c};--ct:${t}" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto, o preço e marcar como comprado.">${foto?`<img src="${foto}" alt="">`:""}<span class="t"><span class="nmc">${esc(i.n)}</span>${i.p?`<small>${USD.format(i.p)}</small>`:""}</span></button>`}).join("")}</div>
       <div class="ledge" aria-hidden="true"><i></i><i></i></div></section>`;
   }).join("");
   fillStores();
@@ -843,13 +836,9 @@ function renderShelf(stores){
     return `<button type="button" class="spine" style="--c:${c}" data-s="${esc(s)}" aria-pressed="${shelfSel===s}" aria-label="${esc(s)}: ${list.length} na lista, ${d} comprados"><span class="dot"></span><span class="lbl">${esc(s)}</span><span class="cnt">${list.length}</span></button>`;
   }).join("");
   $("shelf").innerHTML=`<button type="button" class="spine all" data-s="" aria-pressed="${!shelfSel}" aria-label="Mostrar todas as lojas"><span class="lbl">Todas</span><span class="cnt">${items.filter(i=>!i.d).length}</span></button>`
-    +books+`<button type="button" class="spine add" data-add="1" aria-label="Criar uma loja nova"><span class="lbl" aria-hidden="true">+ loja</span></button>`
-    +(()=>{const tot=items.filter(i=>!i.d).reduce((t,i)=>t+(i.p||0),0); return tot?`<span class="tpill">${USD.format(tot)}</span>`:""})()
-    +(Object.keys(photos).length?`<span class="vtog" role="group" aria-label="Como mostrar as fotos"><button type="button" data-vf="quadro" aria-pressed="${modoFoto==="quadro"}">Quadro</button><button type="button" data-vf="png" aria-pressed="${modoFoto==="png"}">PNG</button></span>`:"");
+    +books+`<button type="button" class="spine add" data-add="1" aria-label="Criar uma loja nova"><span class="lbl" aria-hidden="true">+ loja</span></button>`;
 }
 $("shelf").addEventListener("click",e=>{
-  const vf=e.target.closest("[data-vf]");
-  if(vf){ modoFoto=vf.dataset.vf; try{localStorage.setItem("lista-modo-foto",modoFoto)}catch(er){} render(); cutsPendentes(); return }
   const b=e.target.closest(".spine"); if(!b)return;
   if(b.dataset.add){
     $("newStore").value=NEW_STORE; storeMode();
@@ -1278,56 +1267,11 @@ function setPhotoURL(id,blob){
   if(photos[id])URL.revokeObjectURL(photos[id]);
   if(blob)photos[id]=URL.createObjectURL(blob); else delete photos[id];
 }
-function dropPhoto(id){ setCut(id,null); fotoDB.del("cut:"+id).catch(()=>{}); if(!photos[id])return; setPhotoURL(id,null); fotoDB.del(id).catch(()=>{}); }
-/* recorte: quando a foto tem fundo liso, o app tira o fundo e guarda um PNG só com o produto */
-const cuts={}, CUT_FAIL_KEY="lista-recorte-falhou";
-let cutFail={}; try{cutFail=JSON.parse(localStorage.getItem(CUT_FAIL_KEY)||"{}")||{}}catch(e){}
-function setCut(id,blob){ if(cuts[id])URL.revokeObjectURL(cuts[id]); if(blob)cuts[id]=URL.createObjectURL(blob); else delete cuts[id]; }
-async function cutout(blob){
-  const url=URL.createObjectURL(blob);
-  try{
-    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
-    const sc=Math.min(1,700/Math.max(img.naturalWidth,img.naturalHeight)), W=Math.max(1,Math.round(img.naturalWidth*sc)), H=Math.max(1,Math.round(img.naturalHeight*sc));
-    const c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(img,0,0,W,H);
-    const d=x.getImageData(0,0,W,H), p=d.data, N=W*H;
-    /* cor do fundo = média da borda; se a borda varia muito, o fundo não é liso e não dá para recortar */
-    const border=[]; for(let i=0;i<W;i++){border.push(i,(H-1)*W+i)} for(let j=0;j<H;j++){border.push(j*W,j*W+W-1)}
-    let r=0,g=0,b=0; for(const k of border){r+=p[k*4];g+=p[k*4+1];b+=p[k*4+2]} r/=border.length; g/=border.length; b/=border.length;
-    let v=0; for(const k of border){v+=(p[k*4]-r)**2+(p[k*4+1]-g)**2+(p[k*4+2]-b)**2} v=Math.sqrt(v/border.length);
-    if(v>34)return null;
-    const tol=42*42, dist=k=>(p[k*4]-r)**2+(p[k*4+1]-g)**2+(p[k*4+2]-b)**2;
-    const bg=new Uint8Array(N), st=[]; for(const k of border)if(!bg[k]&&dist(k)<tol){bg[k]=1;st.push(k)}
-    while(st.length){const k=st.pop(),i=k%W,j=(k-i)/W; for(const n of [i>0?k-1:-1,i<W-1?k+1:-1,j>0?k-W:-1,j<H-1?k+W:-1])if(n>=0&&!bg[n]&&dist(n)<tol){bg[n]=1;st.push(n)}}
-    let cnt=0; for(let k=0;k<N;k++)cnt+=bg[k];
-    const frac=cnt/N; if(frac<.05||frac>.93)return null;
-    let x0=W,y0=H,x1=-1,y1=-1;
-    for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i; let m=0,t=0;
-      for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const ii=i+di,jj=j+dj; if(ii>=0&&jj>=0&&ii<W&&jj<H){m+=bg[jj*W+ii];t++}}
-      const a=bg[k]?0:Math.round(255*(1-m/t*.85)); p[k*4+3]=a;
-      if(a>24){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}
-    if(x1<x0)return null;
-    x.putImageData(d,0,0);
-    const pad=2, cw=x1-x0+1+pad*2, ch=y1-y0+1+pad*2, o=document.createElement("canvas"); o.width=cw; o.height=ch;
-    o.getContext("2d").drawImage(c,x0-pad,y0-pad,cw,ch,0,0,cw,ch);
-    return await new Promise(res=>o.toBlob(res,"image/png"));
-  }catch(e){return null}finally{URL.revokeObjectURL(url)}
-}
-let modoFoto="quadro"; try{modoFoto=localStorage.getItem("lista-modo-foto")==="png"?"png":"quadro"}catch(e){}
-const rawFotos={};
-async function cutsPendentes(){ if(modoFoto!=="png")return; for(const k in rawFotos)if(!cuts[k]&&!cutFail[k]&&items.some(i=>i.id===k))await makeCut(k,rawFotos[k]) }
-async function makeCut(id,blob){
-  const png=await cutout(blob);
-  if(!items.some(i=>i.id===id))return;
-  if(png){ delete cutFail[id]; setCut(id,png); fotoDB.put("cut:"+id,png).catch(()=>{}) }
-  else{ cutFail[id]=1; setCut(id,null); fotoDB.del("cut:"+id).catch(()=>{}) }
-  try{localStorage.setItem(CUT_FAIL_KEY,JSON.stringify(cutFail))}catch(e){}
-  render(); if(cur===id)fillSheet();
-}
+function dropPhoto(id){ fotoDB.del("cut:"+id).catch(()=>{}); if(!photos[id])return; setPhotoURL(id,null); fotoDB.del(id).catch(()=>{}); }
 fotoDB.all().then(async m=>{
   const raw={};
-  for(const k in m){ if(k.startsWith("cut:"))setCut(k.slice(4),m[k]); else {setPhotoURL(k,m[k]); rawFotos[k]=m[k]} }
+  for(const k in m)if(!k.startsWith("cut:"))setPhotoURL(k,m[k]);
   render(); if(cur)fillSheet();
-  cutsPendentes();
 }).catch(()=>{});
 
 /* onde está o produto: só quando o fundo é liso; devolve a caixa dele e a cor do fundo */
@@ -1368,7 +1312,6 @@ async function setPhoto(id,file){
   if(!items.some(i=>i.id===id))return false;
   setPhotoURL(id,blob); render(); if(cur===id){fillSheet(); sheetMsg("")}
   try{await fotoDB.put(id,blob)}catch(e){if(cur===id)sheetMsg("A foto aparece agora, mas não ficou salva neste aparelho.")}
-  rawFotos[id]=blob; delete cutFail[id]; setCut(id,null); fotoDB.del("cut:"+id).catch(()=>{}); if(modoFoto==="png")makeCut(id,blob);
 
   return true;
 }

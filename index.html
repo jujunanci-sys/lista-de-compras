@@ -454,6 +454,9 @@ dialog.sheet{background:var(--sky)}
 .ph{margin:4px 16px 0;aspect-ratio:4/3;padding:0;border-radius:28px;transform:none;box-shadow:var(--shadow);overflow:hidden;background:var(--paper)}
 .ph{grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .ph img{border-radius:0;object-fit:contain;min-width:0;min-height:0}
+/* com foto, o quadro toma o formato da imagem (as muito altas param em 60% da tela) */
+.ph:has(img){display:block;aspect-ratio:auto}
+.ph:has(img) img{display:block;width:100%;height:auto;max-height:60vh}
 .sh-name input{font:500 30px/1.05 var(--display);letter-spacing:-.03em;font-variation-settings:normal}
 .sh-acts{border-radius:20px}
 .act{color:var(--ink);font:500 16px var(--text)}

@@ -452,7 +452,8 @@ dialog.sheet{background:var(--sky)}
 .sh-bar{background:var(--sky)}
 .sh-ok{border:0;font:600 14px var(--text);padding:9px 18px}
 .ph{margin:4px 16px 0;aspect-ratio:4/3;padding:0;border-radius:28px;transform:none;box-shadow:var(--shadow);overflow:hidden;background:var(--paper)}
-.ph img{border-radius:0;object-fit:contain}
+.ph{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.ph img{border-radius:0;object-fit:contain;min-width:0;min-height:0}
 .sh-name input{font:500 30px/1.05 var(--display);letter-spacing:-.03em;font-variation-settings:normal}
 .sh-acts{border-radius:20px}
 .act{color:var(--ink);font:500 16px var(--text)}

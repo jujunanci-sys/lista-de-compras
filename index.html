@@ -497,6 +497,12 @@ dialog.sheet{background:var(--sky)}
 details.data-sec{margin-top:36px}
 .cover.recorte{background:none;box-shadow:none;overflow:visible;border-radius:0;color:var(--ink)}
 .cover.recorte img{position:absolute;left:0;top:0;bottom:auto;right:auto;display:block;height:calc(var(--h) - 26px);width:96px;max-width:96px;object-fit:contain;object-position:center bottom;background:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.28)) drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+/* no quadro, nome e preço ficam em cima e a foto inteira embaixo, acima da prateleira */
+.cover.foto:not(.recorte){background:#fff}
+.cover.foto:not(.recorte) img{top:52px;bottom:24px;left:4px;right:4px;width:calc(100% - 8px);height:calc(100% - 76px);object-fit:contain}
+.cover.foto:not(.recorte) .t{color:#15161C;background:none;padding-bottom:0}
+.cover.foto:not(.recorte) .t small{color:#5B5B66;opacity:1}
+.cover.foto:not(.recorte) .nmc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .vtog{flex:0 0 auto;display:inline-flex;background:var(--paper);border-radius:999px;padding:3px;gap:2px}
 .vtog button{border:0;background:none;border-radius:999px;padding:6px 12px;font:600 12.5px var(--text);color:var(--ink2);cursor:pointer}
 .vtog button[aria-pressed="true"]{background:var(--ink);color:var(--sky)}
@@ -815,8 +821,8 @@ function render(){
     const sum=list.reduce((t,i)=>t+(i.p||0),0);
     const [c,t]=storeColor(s);
     return `<section class="group rack" style="--sc:${c}"><h2><span>${esc(s)}</span><span class="c">${list.length} ${list.length===1?"item":"itens"}${sum?" \u00B7 "+USD.format(sum):""}</span></h2>
-      <div class="covers" role="list">${list.map(i=>{const h=116, png=modoFoto==="png"&&cuts[i.id], foto=png||photos[i.id];
-        return `<button type="button" class="cover${png?" foto recorte":foto?" foto":""}${loading.has(i.id)?" ld":""}" role="listitem" data-id="${i.id}" style="--h:${h}px;--cc:${c};--ct:${t}" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto, o preço e marcar como comprado.">${png?`<img src="${foto}" alt=""><span class="tag">${i.p?USD.format(i.p):esc(i.n.slice(0,12))}</span>`:`${foto?`<img src="${foto}" alt="">`:""}<span class="t">${esc(i.n)}${i.p?`<small>${USD.format(i.p)}</small>`:""}</span>`}</button>`}).join("")}</div>
+      <div class="covers" role="list">${list.map(i=>{const png=modoFoto==="png"&&cuts[i.id], h=modoFoto==="png"?116:170, foto=png||photos[i.id];
+        return `<button type="button" class="cover${png?" foto recorte":foto?" foto":""}${loading.has(i.id)?" ld":""}" role="listitem" data-id="${i.id}" style="--h:${h}px;--cc:${c};--ct:${t}" aria-label="${esc(i.n)}${i.p?", "+USD.format(i.p):""}. Toque para ver a foto, o preço e marcar como comprado.">${png?`<img src="${foto}" alt=""><span class="tag">${i.p?USD.format(i.p):esc(i.n.slice(0,12))}</span>`:`${foto?`<img src="${foto}" alt="">`:""}<span class="t"><span class="nmc">${esc(i.n)}</span>${i.p?`<small>${USD.format(i.p)}</small>`:""}</span>`}</button>`}).join("")}</div>
       <div class="ledge" aria-hidden="true"><i></i><i></i></div></section>`;
   }).join("");
   fillStores();
